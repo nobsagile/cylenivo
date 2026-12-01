@@ -112,7 +112,7 @@ export function TimeCalculation({ variant, transitions, createdAt, mode, start: 
 
       {open && (
         <div className="border-t border-gray-100 px-3 py-2.5 space-y-2">
-          <div className="text-[11px] text-gray-600 space-y-0.5">
+          <div className="text-2xs text-gray-600 space-y-0.5">
             <p>{t('calc.mode', { mode: MODE_KEYS[mode] ? t(MODE_KEYS[mode]) : mode })}</p>
             <p>{t('calc.start', { status: startRow?.tr.to_status ?? '—', date: fmtDate(start) })}</p>
             <p>
@@ -122,7 +122,7 @@ export function TimeCalculation({ variant, transitions, createdAt, mode, start: 
             </p>
           </div>
 
-          <table className="w-full text-[11px] tabular-nums">
+          <table className="w-full text-2xs tabular-nums">
             <thead>
               <tr className="text-left text-gray-400">
                 <th className="font-normal pb-1">{t('calc.colDate')}</th>

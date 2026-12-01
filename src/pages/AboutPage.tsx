@@ -48,7 +48,7 @@ export default function AboutPage() {
 
         {/* Links */}
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 px-4 pt-3 pb-1">{t('about.links')}</p>
+          <p className="text-2xs font-semibold uppercase tracking-wider text-gray-400 px-4 pt-3 pb-1">{t('about.links')}</p>
           {links.map(({ label, url, icon: Icon }) => (
             <button
               key={url}

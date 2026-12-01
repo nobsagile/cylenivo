@@ -216,7 +216,7 @@ export function TicketTimeline({ transitions, config, createdAt, externalLink, r
             </div>
           </PopoverContent>
         </Popover>
-        <span className="text-[10px] text-gray-400">{t('timeline.hoverToExplore')}</span>
+        <span className="text-2xs text-gray-400">{t('timeline.hoverToExplore')}</span>
       </div>
 
       {/* 1. Timeline bar */}
@@ -234,7 +234,7 @@ export function TicketTimeline({ transitions, config, createdAt, externalLink, r
         </div>
         <div className="h-4 mt-1">
           {hoveredBar !== null && (
-            <p className="text-[10px] text-gray-500 tabular-nums">
+            <p className="text-2xs text-gray-500 tabular-nums">
               {segments[hoveredBar].isDiscarded ? '⊘ ' : segments[hoveredBar].isBackward ? '↺ ' : ''}{segments[hoveredBar].status}: {segments[hoveredBar].durationDays.toFixed(1)}d
             </p>
           )}
@@ -256,7 +256,7 @@ export function TicketTimeline({ transitions, config, createdAt, externalLink, r
                   : agg.isBackward ? <span className="text-rose-500 mr-1">↺</span> : null}{agg.status}
               </span>
               {agg.visitCount > 1 && (
-                <span className="text-[10px] text-gray-400 shrink-0">×{agg.visitCount}</span>
+                <span className="text-2xs text-gray-400 shrink-0">×{agg.visitCount}</span>
               )}
               <span className="text-xs font-semibold tabular-nums text-gray-800 w-14 text-right shrink-0">
                 {agg.totalDays > 0 ? `${agg.totalDays.toFixed(1)}d` : '—'}
@@ -332,7 +332,7 @@ export function TicketTimeline({ transitions, config, createdAt, externalLink, r
       )}
 
       {/* 6. Footer */}
-      <div className="flex gap-3 text-[10px]">
+      <div className="flex gap-3 text-2xs">
         <span className="text-gray-400">{t('common.created')}: {new Date(createdAt).toLocaleDateString()}</span>
         {completedAt && (
           <span className="text-gray-400">{t('common.resolved')}: {new Date(completedAt).toLocaleDateString()}</span>

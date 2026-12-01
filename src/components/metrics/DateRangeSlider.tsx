@@ -173,7 +173,7 @@ export function DateRangeSlider({ dataFrom, dataTo, completedCount, selectedRang
             {ticks.map(({ day, label }) => (
               <span
                 key={day}
-                className="absolute text-[10px] text-gray-400 -translate-x-1/2 whitespace-nowrap"
+                className="absolute text-2xs text-gray-400 -translate-x-1/2 whitespace-nowrap"
                 style={{ left: `${(day / totalDays) * 100}%` }}
               >
                 {label}

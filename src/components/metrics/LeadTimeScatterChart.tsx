@@ -11,6 +11,7 @@ import {
 
 import type { LeadTimeTicket } from '@/types'
 import { ChartTooltip } from './ChartTooltip'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 interface Props {
   tickets: LeadTimeTicket[]
@@ -56,9 +57,9 @@ export function LeadTimeScatterChart({ tickets, p85, onTicketClick }: Props) {
             type="number"
             domain={['dataMin', 'dataMax']}
             tickFormatter={(v) => new Date(v).toLocaleDateString()}
-            tick={{ fontSize: 11 }}
+            tick={{ fontSize: CHART_FONT_SIZE }}
           />
-          <YAxis dataKey="y" tick={{ fontSize: 11 }} unit=" d" />
+          <YAxis dataKey="y" tick={{ fontSize: CHART_FONT_SIZE }} unit=" d" />
           <Tooltip content={<LeadTooltip />} wrapperStyle={{ zIndex: 100 }} />
           <Scatter
             data={data}
@@ -67,7 +68,7 @@ export function LeadTimeScatterChart({ tickets, p85, onTicketClick }: Props) {
             style={{ cursor: onTicketClick ? 'pointer' : 'default' }}
           />
           {p85 != null && (
-            <ReferenceLine y={p85} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'P85', fontSize: 11 }} />
+            <ReferenceLine y={p85} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'P85', fontSize: CHART_FONT_SIZE }} />
           )}
         </ScatterChart>
       </ResponsiveContainer>

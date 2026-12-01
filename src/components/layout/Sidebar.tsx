@@ -334,7 +334,7 @@ export function Sidebar() {
       {/* Project selector */}
       <div className="px-3 py-3 border-b border-gray-100">
         <div className="flex items-center justify-between mb-1.5 px-1">
-          <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
+          <p className="text-2xs text-gray-400 font-semibold uppercase tracking-wider">
             {t('sidebar.project')}
           </p>
           <div className="flex items-center gap-2">

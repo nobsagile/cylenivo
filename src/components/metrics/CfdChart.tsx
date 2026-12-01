@@ -2,6 +2,7 @@ import { format, parseISO } from 'date-fns'
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import type { CfdResponse } from '@/types'
 import { ChartTooltip } from './ChartTooltip'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 const COLORS = [
   '#e0e7ff', '#a5b4fc', '#818cf8', '#6366f1',
@@ -31,7 +32,7 @@ export function CfdChart({ data }: CfdChartProps) {
         <XAxis
           dataKey="date"
           tickFormatter={(d: string) => format(parseISO(d), 'MMM d')}
-          tick={{ fontSize: 11, fill: '#9ca3af' }}
+          tick={{ fontSize: CHART_FONT_SIZE, fill: '#9ca3af' }}
           tickLine={false}
           axisLine={false}
           interval="preserveStartEnd"

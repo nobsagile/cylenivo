@@ -95,9 +95,9 @@ export function FlowEfficiencyCard({ data, activeStatuses, configId }: FlowEffic
               ))}
             </div>
             <div className="flex justify-between mt-1 px-0.5">
-              <span className="text-[10px] text-gray-400">0%</span>
-              <span className="text-[10px] text-gray-400">50%</span>
-              <span className="text-[10px] text-gray-400">100%</span>
+              <span className="text-2xs text-gray-400">0%</span>
+              <span className="text-2xs text-gray-400">50%</span>
+              <span className="text-2xs text-gray-400">100%</span>
             </div>
           </div>
         </div>

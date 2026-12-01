@@ -338,7 +338,7 @@ export default function ConfigureStep({ projectKey, ticketCount, statuses, onCom
                         }`}
                       >
                         <span className={`w-3 h-3 rounded-sm border flex items-center justify-center shrink-0 ${checked ? 'bg-teal-500 border-teal-500' : 'border-gray-300'}`}>
-                          {checked && <span className="text-white text-[8px] font-bold">✓</span>}
+                          {checked && <span className="text-white text-2xs font-bold">✓</span>}
                         </span>
                         {s}
                       </button>

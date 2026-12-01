@@ -105,16 +105,16 @@ function SortableStatus({
       </span>
       <span className="flex-1 font-medium">{id}</span>
       {isCycleStart && (
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600 opacity-70">cycle start</span>
+        <span className="text-2xs font-semibold uppercase tracking-wide text-blue-600 opacity-70">cycle start</span>
       )}
       {isCycleEnd && (
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600 opacity-70">cycle end</span>
+        <span className="text-2xs font-semibold uppercase tracking-wide text-blue-600 opacity-70">cycle end</span>
       )}
       {isLeadStart && (
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-violet-600 opacity-70">lead start</span>
+        <span className="text-2xs font-semibold uppercase tracking-wide text-violet-600 opacity-70">lead start</span>
       )}
       {isLeadEnd && (
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-violet-600 opacity-70">lead end</span>
+        <span className="text-2xs font-semibold uppercase tracking-wide text-violet-600 opacity-70">lead end</span>
       )}
       {isWithinCycleWindow && (
         <button
@@ -577,7 +577,7 @@ export default function ConfigFormPage() {
               })}
             </div>
           )}
-          <p className="text-[11px] text-gray-400">{t('config.restartStatusesHint')}</p>
+          <p className="text-2xs text-gray-400">{t('config.restartStatusesHint')}</p>
         </div>
 
         {/* Lead time */}

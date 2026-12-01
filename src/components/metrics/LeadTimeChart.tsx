@@ -9,6 +9,7 @@ import {
 } from 'recharts'
 
 import { ChartTooltip } from './ChartTooltip'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 interface Props {
   values: number[]
@@ -53,8 +54,8 @@ export function LeadTimeChart({ values, bucketSize = 5, color = '#8b5cf6' }: Pro
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="range" tick={{ fontSize: 11 }} />
-          <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+          <XAxis dataKey="range" tick={{ fontSize: CHART_FONT_SIZE }} />
+          <YAxis tick={{ fontSize: CHART_FONT_SIZE }} allowDecimals={false} />
           <Tooltip content={<LeadTooltip />} wrapperStyle={{ zIndex: 100 }} cursor={false} />
           <Bar dataKey="count" fill={color} />
         </BarChart>

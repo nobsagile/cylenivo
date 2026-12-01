@@ -15,6 +15,7 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Info } from 'lucide-react'
 import type { CycleTimeByTypeResponse } from '@/types'
 import { ChartTooltip } from './ChartTooltip'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 interface Props {
   data: CycleTimeByTypeResponse
@@ -70,17 +71,17 @@ export function CycleTimeByTypeChart({ data }: Props) {
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={chartData} barCategoryGap="20%">
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="type" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} unit="d" />
+            <XAxis dataKey="type" tick={{ fontSize: CHART_FONT_SIZE }} />
+            <YAxis tick={{ fontSize: CHART_FONT_SIZE }} unit="d" />
             <Tooltip content={<TypeTooltip />} wrapperStyle={{ zIndex: 100 }} cursor={false} />
-            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Legend wrapperStyle={{ fontSize: CHART_FONT_SIZE }} />
             <Bar dataKey="Median" fill="#0d9488" radius={[3, 3, 0, 0]} />
             <Bar dataKey="P85" fill="#f97316" radius={[3, 3, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
         <div className="flex gap-4 mt-2">
           {data.types.map((tp) => (
-            <span key={tp.type} className="text-[10px] text-gray-400">
+            <span key={tp.type} className="text-2xs text-gray-400">
               {t('cycleTimeByType.ticketCount', { type: tp.type, count: tp.count })}
             </span>
           ))}

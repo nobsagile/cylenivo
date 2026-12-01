@@ -22,7 +22,7 @@ function Item({ text }: { text: string }) {
       components={{
         p: ({ children }) => <>{children}</>,
         strong: ({ children }) => <strong className="font-semibold text-gray-800">{children}</strong>,
-        code: ({ children }) => <code className="px-1 rounded bg-gray-100 text-[0.95em]">{children}</code>,
+        code: ({ children }) => <code className="px-1 rounded bg-gray-100">{children}</code>,
         a: ({ href, children }) => (
           <button
             type="button"
@@ -69,7 +69,7 @@ export function ReleaseNotes({ delta }: { delta: ReleaseDelta }) {
           </h3>
           {r.sections.map((s) => (
             <div key={s.title} className="mb-1.5">
-              <p className="text-[11px] uppercase tracking-wider text-gray-400">
+              <p className="text-2xs uppercase tracking-wider text-gray-400">
                 {SECTION_KEYS[s.title] ? t(SECTION_KEYS[s.title]) : s.title}
               </p>
               <ul className="list-disc pl-4 space-y-0.5">

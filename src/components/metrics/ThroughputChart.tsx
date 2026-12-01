@@ -2,6 +2,7 @@ import { format, parseISO } from 'date-fns'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
 import type { WeeklyThroughputPoint } from '@/types'
 import { ChartTooltip } from './ChartTooltip'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 interface ThroughputChartProps {
   data: WeeklyThroughputPoint[]
@@ -21,7 +22,7 @@ export function ThroughputChart({ data, average }: ThroughputChartProps) {
         <XAxis
           dataKey="week"
           tickFormatter={(w: string) => format(parseISO(w), 'MMM d')}
-          tick={{ fontSize: 11, fill: '#9ca3af' }}
+          tick={{ fontSize: CHART_FONT_SIZE, fill: '#9ca3af' }}
           tickLine={false}
           axisLine={false}
           interval="preserveStartEnd"
@@ -44,7 +45,7 @@ export function ThroughputChart({ data, average }: ThroughputChartProps) {
             y={roundedAvg}
             stroke="#10b981"
             strokeDasharray="3 3"
-            label={{ value: `avg ${roundedAvg}`, fill: '#10b981', fontSize: 10, position: 'insideTopRight' }}
+            label={{ value: `avg ${roundedAvg}`, fill: '#10b981', fontSize: CHART_FONT_SIZE, position: 'insideTopRight' }}
           />
         )}
         <Bar dataKey="count" fill="#10b981" radius={[3, 3, 0, 0]} />

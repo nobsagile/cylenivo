@@ -263,7 +263,7 @@ export default function SettingsPage() {
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="font-semibold text-gray-900">{config.name}</p>
-                  <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
+                  <span className="text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
                     {config.source_type}
                   </span>
                 </div>
@@ -271,16 +271,16 @@ export default function SettingsPage() {
                   <span className="font-medium">{config.cycle_time_start_status}</span>
                   <ArrowRight className="w-3 h-3 text-gray-300" />
                   <span className="font-medium">{config.cycle_time_end_status}</span>
-                  <span className="text-gray-400 ml-0.5 text-[11px]">{t('settings.cycleTime')}</span>
+                  <span className="text-gray-400 ml-0.5 text-2xs">{t('settings.cycleTime')}</span>
                   <span className="text-gray-300 mx-1">·</span>
-                  <span className="text-gray-400 text-[11px]">{config.cycle_time_mode}</span>
+                  <span className="text-gray-400 text-2xs">{config.cycle_time_mode}</span>
                 </div>
                 {config.status_order?.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-2">
                     {config.status_order.map((s) => (
                       <span
                         key={s}
-                        className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${
+                        className={`text-2xs px-1.5 py-0.5 rounded border font-medium ${
                           s === config.cycle_time_start_status || s === config.cycle_time_end_status
                             ? 'bg-teal-50 border-teal-200 text-teal-700'
                             : 'bg-gray-50 border-gray-200 text-gray-500'
@@ -354,7 +354,7 @@ export default function SettingsPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="font-semibold text-gray-900">{imp.name ?? imp.project_key}</p>
                   {imp.config_name && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-violet-50 text-violet-600 border border-violet-100">
+                    <span className="text-2xs font-medium px-1.5 py-0.5 rounded bg-violet-50 text-violet-600 border border-violet-100">
                       {imp.config_name}
                     </span>
                   )}
@@ -447,7 +447,7 @@ export default function SettingsPage() {
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="font-semibold text-gray-900">{conn.name}</p>
-                  <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
+                  <span className="text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
                     {conn.source_type}
                   </span>
                   {testResults[conn.id] === 'ok' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
@@ -498,7 +498,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Quick links */}
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-2">{t('settings.manageData')}</p>
+        <p className="text-2xs font-semibold uppercase tracking-wider text-gray-400 mb-2">{t('settings.manageData')}</p>
         <div className="space-y-2">
           {quickLinks.map(({ id, icon: Icon, label, desc, count }) => (
             <button
@@ -514,7 +514,7 @@ export default function SettingsPage() {
                 <p className="text-xs text-gray-400 mt-0.5 truncate">{desc}</p>
               </div>
               {count > 0 && (
-                <span className="text-[10px] bg-gray-100 text-gray-600 rounded-full px-1.5 py-0.5 font-semibold shrink-0">{count}</span>
+                <span className="text-2xs bg-gray-100 text-gray-600 rounded-full px-1.5 py-0.5 font-semibold shrink-0">{count}</span>
               )}
               <ArrowRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
             </button>
@@ -686,7 +686,7 @@ export default function SettingsPage() {
                     installingId === entry.id
                       ? <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
                       : entry.installed && !entry.update_available
-                        ? <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{t('settings.registryInstalled')}</span>
+                        ? <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{t('settings.registryInstalled')}</span>
                         : <Button
                             variant="outline"
                             size="sm"

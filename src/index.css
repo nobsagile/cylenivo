@@ -26,6 +26,18 @@
   }
 }
 
+/* Type scale. See docs/STYLEGUIDE.md. Tailwind's defaults (xs 12px, sm 14px)
+   are too small for a data app on the desktop: most text here is xs or sm,
+   so lifting these two tokens lifts the whole app. Line heights keep
+   Tailwind's ratios. Nothing goes below text-2xs (12px), and arbitrary
+   sizes like text-[10px] are blocked by src/test/typography.test.ts. */
+@theme {
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: calc(1 / 0.75);
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+}
+
 /* Expose shadcn CSS variables as Tailwind v4 theme tokens */
 @theme inline {
   --color-background: hsl(var(--background));

@@ -156,7 +156,7 @@ export default function DatasetEditPage() {
             placeholder={imp.project_key}
             onKeyDown={(e) => e.key === 'Enter' && handleSave()}
           />
-          <p className="text-[11px] text-gray-400 mt-1">{t('dataset.nameHint')}</p>
+          <p className="text-2xs text-gray-400 mt-1">{t('dataset.nameHint')}</p>
         </div>
 
         <div>
@@ -185,7 +185,7 @@ export default function DatasetEditPage() {
               ))}
             </SelectContent>
           </Select>
-          <p className="text-[11px] text-gray-400 mt-1">{t('dataset.configHint')}</p>
+          <p className="text-2xs text-gray-400 mt-1">{t('dataset.configHint')}</p>
         </div>
 
         {error && (

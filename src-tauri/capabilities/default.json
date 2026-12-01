@@ -13,6 +13,7 @@
     "updater:allow-check",
     "updater:allow-download-and-install",
     "process:allow-restart",
-    "window-state:default"
+    "window-state:default",
+    "core:webview:allow-set-webview-zoom"
   ]
 }

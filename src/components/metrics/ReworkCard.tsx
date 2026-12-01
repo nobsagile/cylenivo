@@ -41,7 +41,7 @@ export function ReworkCard({ data }: Props) {
           <div>
             <p className="text-2xl font-bold text-gray-900 tabular-nums">{pct}%</p>
             <p className="text-xs text-gray-500">{t('rework.ofTicketsHaveRework')}</p>
-            <p className="text-[10px] text-gray-400">{tickets_with_rework} of {total_completed}</p>
+            <p className="text-2xs text-gray-400">{tickets_with_rework} of {total_completed}</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-rose-600 tabular-nums">

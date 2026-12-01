@@ -15,6 +15,7 @@ import { getConfigIndices, isInCycle, isInLead, pickShade, CYCLE_HEX, LEAD_HEX, 
 import { ChartTooltip } from './ChartTooltip'
 import { Info } from 'lucide-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
+import { CHART_FONT_SIZE } from '@/lib/chartTheme'
 
 function buildStatusColors(statuses: string[], config: ConfigContext | null | undefined): Record<string, string> {
   if (!config) return Object.fromEntries(statuses.map((s, i) => [s, FALLBACK_HEX[i % FALLBACK_HEX.length]]))
@@ -110,8 +111,8 @@ export function AvgTimeInStatusChart({ timeInStatusData, summary }: AvgProps) {
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={avgData} layout="vertical">
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis type="number" tick={{ fontSize: 11 }} unit=" d" />
-          <YAxis dataKey="status" type="category" tick={{ fontSize: 11 }} width={150} />
+          <XAxis type="number" tick={{ fontSize: CHART_FONT_SIZE }} unit=" d" />
+          <YAxis dataKey="status" type="category" tick={{ fontSize: CHART_FONT_SIZE }} width={150} />
           <Tooltip content={({ active, payload, label }) => <AvgTooltip active={active} payload={payload as unknown as Array<{ value?: number; color?: string; fill?: string; dataKey?: string }>} label={label as string} medians={medianByStatus} />} wrapperStyle={{ zIndex: 100 }} cursor={false} />
           <Bar dataKey="days">
             {avgData.map((entry) => (
@@ -179,8 +180,8 @@ export function PerTicketBreakdownChart({ timeInStatusData, config, onTicketClic
           style={{ cursor: onTicketClick ? 'pointer' : 'default' }}
         >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" tick={{ fontSize: 10 }} angle={-45} textAnchor="end" height={60} />
-          <YAxis tick={{ fontSize: 11 }} unit=" d" />
+          <XAxis dataKey="name" tick={{ fontSize: CHART_FONT_SIZE }} angle={-45} textAnchor="end" height={70} />
+          <YAxis tick={{ fontSize: CHART_FONT_SIZE }} unit=" d" />
           <Tooltip content={({ active, payload, label }) => <StackedTooltip active={active} payload={payload as unknown as Array<{ value?: number; color?: string; fill?: string; dataKey?: string }>} label={label as string} titles={titleByExternalId} />} wrapperStyle={{ zIndex: 100 }} cursor={false} />
           {statuses.map((status) => (
             <Bar key={status} dataKey={status} stackId="a" fill={colors[status]} />

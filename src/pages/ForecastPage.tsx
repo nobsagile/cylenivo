@@ -19,6 +19,7 @@ import { DateRangeSlider } from '@/components/metrics/DateRangeSlider'
 // import { downloadCsv } from '@/lib/csvExport' // #90
 // import { ExportButton } from '@/components/ui/ExportButton' // #90
 import type { ProjectLayoutContext } from '@/components/layout/ProjectLayout'
+import { CHART_FONT_SIZE, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chartTheme'
 
 type Mode = 'how_many' | 'when'
 
@@ -206,7 +207,7 @@ export default function ForecastPage() {
               <BarChart data={result.histogram} barCategoryGap="10%">
                 <XAxis
                   dataKey="bucket"
-                  tick={{ fontSize: 11, fill: '#9ca3af' }}
+                  tick={{ fontSize: CHART_FONT_SIZE, fill: '#9ca3af' }}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -214,18 +215,18 @@ export default function ForecastPage() {
                 <Tooltip
                   formatter={(v) => [v as number, t('forecast.simulations')]}
                   labelFormatter={(l) => `${l} ${unitLabel}`}
-                  contentStyle={{ fontSize: 12, borderRadius: 8 }}
+                  contentStyle={{ fontSize: CHART_TOOLTIP_FONT_SIZE, borderRadius: 8 }}
                   cursor={false}
                   wrapperStyle={{ zIndex: 100 }}
                 />
                 {mode === 'how_many' ? <>
-                  <ReferenceLine x={result.p95} stroke="#0d9488" strokeDasharray="3 3" label={{ value: '95%', fill: '#0d9488', fontSize: 10 }} />
-                  <ReferenceLine x={result.p85} stroke="#7c3aed" strokeDasharray="3 3" label={{ value: '85%', fill: '#7c3aed', fontSize: 10 }} />
-                  <ReferenceLine x={result.p50} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: '50%', fill: '#f43f5e', fontSize: 10 }} />
+                  <ReferenceLine x={result.p95} stroke="#0d9488" strokeDasharray="3 3" label={{ value: '95%', fill: '#0d9488', fontSize: CHART_FONT_SIZE }} />
+                  <ReferenceLine x={result.p85} stroke="#7c3aed" strokeDasharray="3 3" label={{ value: '85%', fill: '#7c3aed', fontSize: CHART_FONT_SIZE }} />
+                  <ReferenceLine x={result.p50} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: '50%', fill: '#f43f5e', fontSize: CHART_FONT_SIZE }} />
                 </> : <>
-                  <ReferenceLine x={result.p50} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: '50%', fill: '#f43f5e', fontSize: 10 }} />
-                  <ReferenceLine x={result.p85} stroke="#7c3aed" strokeDasharray="3 3" label={{ value: '85%', fill: '#7c3aed', fontSize: 10 }} />
-                  <ReferenceLine x={result.p95} stroke="#0d9488" strokeDasharray="3 3" label={{ value: '95%', fill: '#0d9488', fontSize: 10 }} />
+                  <ReferenceLine x={result.p50} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: '50%', fill: '#f43f5e', fontSize: CHART_FONT_SIZE }} />
+                  <ReferenceLine x={result.p85} stroke="#7c3aed" strokeDasharray="3 3" label={{ value: '85%', fill: '#7c3aed', fontSize: CHART_FONT_SIZE }} />
+                  <ReferenceLine x={result.p95} stroke="#0d9488" strokeDasharray="3 3" label={{ value: '95%', fill: '#0d9488', fontSize: CHART_FONT_SIZE }} />
                 </>}
                 <Bar dataKey="count" radius={[3, 3, 0, 0]}>
                   {result.histogram.map(({ bucket }: { bucket: number; count: number }) => (
@@ -238,7 +239,7 @@ export default function ForecastPage() {
           </Card>
 
           {/* Data basis */}
-          <p className="text-[11px] text-gray-400 text-center">
+          <p className="text-2xs text-gray-400 text-center">
             {t('forecast.basis', {
               weeks: result.weeks_of_data,
               weeksWithData: result.weeks_with_completions,

@@ -76,14 +76,14 @@ export function ConfigContextBar({ config }: Props) {
       <div className="mt-2.5 flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <div className="w-3 h-1.5 rounded-full bg-teal-500 shrink-0" />
-          <span className="text-[10px] text-gray-500">
+          <span className="text-2xs text-gray-500">
             {t('configBar.cycleTimeLabel', { start: cycle_time_start_status, end: cycle_time_end_status })}
           </span>
-          <span className="text-[10px] text-gray-400">({t(`configBar.mode${cycle_time_mode === 'first_last' ? 'FirstLast' : cycle_time_mode === 'first_first' ? 'FirstFirst' : 'LastLast'}`)})</span>
+          <span className="text-2xs text-gray-400">({t(`configBar.mode${cycle_time_mode === 'first_last' ? 'FirstLast' : cycle_time_mode === 'first_first' ? 'FirstFirst' : 'LastLast'}`)})</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-1.5 rounded-full bg-violet-400 shrink-0" />
-          <span className="text-[10px] text-gray-500">
+          <span className="text-2xs text-gray-500">
             {t('configBar.leadTimeLabel', { start: lead_time_start_status ?? t('common.created'), end: leadEndStatus })}
           </span>
         </div>

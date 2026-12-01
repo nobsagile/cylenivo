@@ -92,7 +92,7 @@ export function IconBtn({ onClick, disabled, danger, title, children }: {
 export function NavGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-4">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 px-2 mb-1">{label}</p>
+      <p className="text-2xs font-semibold uppercase tracking-wider text-gray-400 px-2 mb-1">{label}</p>
       {children}
     </div>
   )
@@ -123,9 +123,9 @@ export function NavItem({ id, active, icon: Icon, label, count, dot, soon, onCli
       <span className="flex-1 truncate">{label}</span>
       {dot && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />}
       {!dot && count != null && count > 0 && (
-        <span className="text-[10px] bg-gray-200 text-gray-600 rounded-full px-1.5 font-semibold shrink-0">{count}</span>
+        <span className="text-2xs bg-gray-200 text-gray-600 rounded-full px-1.5 font-semibold shrink-0">{count}</span>
       )}
-      {soon && <span className="text-[9px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-400 px-1 rounded shrink-0">soon</span>}
+      {soon && <span className="text-2xs font-semibold uppercase tracking-wide bg-gray-100 text-gray-400 px-1 rounded shrink-0">soon</span>}
     </button>
   )
 }
