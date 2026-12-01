@@ -1,7 +1,18 @@
 # Simplify Cylenivo
 
 Decided on 2026-12-01. Cylenivo stays, but gets much smaller and a new look.
-This file holds the decisions and the order of work. Tick things off here.
+**This file is the work plan.** Decisions, packages and open questions live
+here. Tick things off here, not in chat.
+
+## New here? Start like this
+
+1. Read "Why" and "Decisions" below.
+2. Look at the mockup: `docs/mockups/core.html` (open in a browser, or via the
+   Vite dev server at `/docs/mockups/core.html`). Variant D is the chosen look.
+3. Read `docs/STYLEGUIDE.md`. It is the target design. The current app still
+   runs on the old violet look until the rebuild.
+4. Pick the next open package under "Work packages". The order matters.
+5. CLAUDE.md still describes the current, full app. It gets rewritten in W4.
 
 ## Why
 
@@ -12,44 +23,46 @@ it gets used for one job:
 > stands out.
 
 Today that means: refresh all datasets, then per project open Tickets, filter
-"Finished since" the last refinement, and read through the list. The dashboard,
+"Finished since" the last refinement, and read through the list. Dashboard,
 charts, forecast and AI insights don't get looked at. Few people use the app,
-so we can shape it for our own use first. Simple and stupid.
+so we shape it for our own use first. Simple and stupid.
 
-## What stands out about a ticket
+## Decisions
 
-The core screen is built around these three signals:
-
-- **Cycle time far above the usual** (e.g. above the team's P85)
-- **Rework:** the ticket moved backwards at least once
-- **Long in one status:** time in a single status far above the usual for that status
-
-Each flagged ticket shows *why* it is flagged. No score, no traffic light without a reason.
-
-## Keep, cut, defer
+### Scope
 
 | Area | Decision |
 |---|---|
 | Jira connection, refresh all | keep |
-| Tickets with "Finished since", ticket detail | keep, becomes the core |
-| Config (status order, start, end, mode) | keep, but radically simpler (see below) |
+| Tickets "finished since", ticket detail | keep, becomes the core screen |
+| Config | keep, radically simpler: four buckets (below) |
 | MCP server | keep |
 | Calculation pipeline (`context.ts`, `aggregate.ts`, analyzers, tests) | keep, it is the tested foundation |
 | Updater, release process | keep |
-| Overview dashboard | cut. The numbers needed for "stands out" move into the core |
-| Flow, Health, Trends pages and their charts | cut |
+| Overview dashboard | cut. Numbers needed for "stands out" move into the core |
+| Flow, Health, Trends and their charts | cut |
 | Forecast | cut |
 | AI Insights (LLM, three providers) | cut |
-| Plugin system (registry, install) | cut for now. Importers from other people are wanted later, see "Import" |
-| Demo data (22,500 lines) | cut. Static example images on first start instead, so people get an impression |
+| Plugin system (registry, install) | cut. Third-party importers come back later as mapping files |
+| Demo data (22,500 lines) | cut. Static example images on first start instead |
 | Help page, info popovers | only where really needed |
-| CSV import (#175) | deferred, but every design decision must keep it possible |
+| CSV import (#175) | deferred, but every decision must keep it possible |
 
 Cut means delete, not hide. Git keeps the history.
 
-## Default config: four buckets
+### The core screen
 
-No required setup. The default sorts every status into one of four buckets:
+- Title "Finished since <date>". The date is always picked by hand.
+- A ticket **stands out** for one of three reasons. Each flagged ticket shows its reason:
+  - cycle time far above the usual (e.g. above the team's P85)
+  - rework: the ticket moved backwards at least once
+  - long in one status: far above the usual time for that status
+- Flagged tickets first, then "Nothing unusual" collapsed.
+- Ticket detail as a drawer: status lane, time per status vs. usual, the path.
+
+### Default config: four buckets
+
+No required setup. Every status goes into one bucket:
 
 | Bucket | Source (Jira API) | Source (CSV) |
 |---|---|---|
@@ -58,94 +71,136 @@ No required setup. The default sorts every status into one of four buckets:
 | Done | category `done`, resolution not "won't do"-like | `Status Category` + `Resolution` |
 | Obsolete | category `done`, resolution like "Won't Do", "Duplicate", "Obsolete" | `Resolution` |
 
-Cycle time runs from first entry into Doing to Done. Obsolete tickets don't
-count in any metric. Whoever wants more detail configures it, as today.
+- Cycle time runs from the first entry into Doing to Done. Obsolete tickets count nowhere.
+- Status order: inferred from transitions, as today. No drag and drop. The order
+  still drives "went backwards", so there is a simple way to fix it.
+- Whoever wants more configures it in settings ("More precise measuring").
+- Only fields that both Jira API and CSV have may be required.
 
-Needs: the Jira import must fetch status categories and the resolution. Today
-it fetches only `summary`, `issuetype`, `created` and the changelog, and only
-tickets in category Done. Updates #174.
+### Import
 
-The default must work for CSV too, so it may only rely on fields both sources have.
+- One door, many formats: Cylenivo recognises the data and converts it into its
+  own format (same idea as Flow-Check, `~/code/nba/nba-flow-check`).
+- Third-party importers: a mapping file (column → field, date format, status
+  category names). No code from strangers runs in the app. Code plugins only
+  if a mapping can't express a source.
+- Later: users send us example data with explicit consent. Cylenivo writes an
+  anonymised file, the user decides whether to send it. Nothing goes out automatically.
 
-## Import: one door, many formats (later)
+### Look
 
-Same idea as in Flow-Check: Cylenivo recognises the data on import and converts
-it into its own format. Jira API, Jira CSV and later other tools are just
-importers behind that door. This is where plugins come back: a plugin is an
-importer someone else wrote. Updates #175.
+- **WFL brand**, like no-bullshit-agile.de/wfl/ and /agil-verstehen/. Details in `docs/STYLEGUIDE.md`.
+- Logo: the Work-Feedback Loop circle. Drafts in `docs/mockups/logo.html`. App
+  icon draft 2 (white loop on ink) proposed, not confirmed.
 
-Also later: users can send us example data from their systems, with explicit
-consent. Local first: Cylenivo writes an anonymised file, the user decides
-whether to send it. Nothing goes out automatically.
+### Tech stack
 
-## Order of work
+Reviewed on 2026-12-01: keep Tauri + bun sidecar + Hono, cut hard.
 
-1. **Mockup and design.** Design the core screen first, as a clickable mockup,
-   no app code yet. Settle the new look step by step on that screen and write
-   a short, practical styleguide alongside (replaces `docs/STYLEGUIDE.md`).
-   Screens: first start (connect Jira, example images), "Since last
-   refinement" across all projects, ticket detail, minimal settings.
-2. **Cut.** Delete the cut areas in server and frontend. Tests and CLAUDE.md follow.
-3. **Build.** New app shell and the few screens, on the existing server.
-4. **Four-bucket default.** Import categories and resolution, default config, #174.
-5. **Release.** Changelog says honestly what is gone, why, and how to stay on
-   the old version (download v1.12.0 from GitHub releases, click "Later" in the
-   update dialog). Update README and landing page (`gh-pages`).
+- About 15 past incidents came from the sidecar (`106417b` macOS 27.2 signature,
+  `0fde44e` SIGILL, `1d0266c` port, `e796009` cold start, `9971ba8` 0.0.0.0).
+  About 4 from Tauri, about 5 from CI and packaging. The glue code is small (~450 lines).
+- Moving logic into the WebView does not remove the bun binary (MCP needs it)
+  and adds gaps: no transactions in plugin-sql, a broad HTTP scope, the Jira
+  token in the WebView. Electron: no argument for it.
+- Linux: ship **.deb only**. Drop rpm and the Arch package job.
 
-## Tech stack review (2026-12-01, not decided yet)
+## Work packages
 
-Question: now that the app gets much smaller, is Tauri + bun sidecar + Hono
-still right? Findings from the git history (520 commits):
+In this order. A package is done when its boxes are ticked and it is committed.
 
-- About 15 incidents came from the sidecar design: bun-compile signature on
-  macOS 27.2 (`106417b`), SIGILL on old CPUs (`0fde44e`), AppImage dropped,
-  process outliving the app, port and cold-start races (`1d0266c`, `e796009`),
-  API bound to 0.0.0.0 (`9971ba8`). About 4 from Tauri itself (updater), about
-  5 from CI and packaging (Arch, release notes).
-- The glue code is small (~450 lines). The cost is in build and release.
-- Moving logic into the WebView (Tauri SQL + HTTP plugins) does not remove the
-  bun binary: MCP mode still needs it. It adds new gaps: no transactions across
-  calls in plugin-sql, a broad `https://*` HTTP scope, the Jira token in the WebView.
-- Electron: no argument for it.
+### W1 · Check the core against real data ← next
 
-Recommendation: keep the stack, cut hard. Reduce Radix to Dialog and Popover
-(or native elements), drop recharts, react-markdown if unused. Add a macOS job
-to `ci.yml` that compiles the sidecar, signs it and starts `--mcp` and `/health`,
-so the next macOS or bun break shows up before a release. Build the CSV and
-multi-importer as a plain TS module in the server, so app and MCP share it.
+The mockup flags one ticket in five (41 of 186 in the large sample). Too many
+for a refinement. Before more design or code:
 
-Decided:
-- Linux: ship **.deb only** (Debian, Ubuntu, Mint, Pop!_OS: the most common
-  desktop family). Drop rpm and the Arch package job.
-- Third-party importers: start with a mapping file
-  (column → field, date format, status category names). No code from strangers
-  runs inside the app. Code plugins only if a mapping can't express a source.
-- Status order: buckets plus the order inferred from
-  transitions, no drag and drop. The order still matters for "went backwards",
-  so keep a simple way to fix it if the inferred order is wrong.
+- [ ] Run the three "stands out" rules on our own datasets (read-only, e.g. via
+      the MCP tools or a script against the local DB). How many tickets per
+      refinement window get flagged, and are they the right ones?
+- [ ] Decide the rules: thresholds, ranking, maybe a cap ("top 5").
+- [ ] Data check: for every element in the mockup, do we have the data?
+      Known gaps: obsolete needs the resolution (not imported), "usual time per
+      status" needs a per-status median, weekly bars need throughput per project.
 
-## Open
+### W2 · Finish the mockup
 
-- Data check (maybe phase 2): for every element in the mockups, do we have the
-  data? E.g. obsolete needs the resolution, "usual time per status" needs a
-  per-status median, the weekly bars need throughput per project.
+- [ ] Update the core screen with the rules from W1.
+- [ ] First start: connect Jira, static example images instead of demo data.
+- [ ] Date picker for "finished since".
+- [ ] Empty states: no projects, nothing finished, nothing stands out.
+- [ ] Refresh flow: refreshing all projects, errors.
+- [ ] Settings: correct the status order when it was inferred wrong.
+- [ ] Confirm the app icon.
 
-## Decided along the way
+### W3 · Cut
 
-- "Since last refinement" date: always picked by hand, as in today's ticket filter.
-- Visual direction: **D, WFL brand**, like no-bullshit-agile.de/wfl/ and
-  /agil-verstehen/: ink #1d2d35, petrol #2e7788, Bricolage for headings,
-  IBM Plex Mono for keys and numbers, square corners. Written down in
-  `docs/STYLEGUIDE.md`. Variant C (warm light) stays in the mockup for comparison only. (paper tone, brown ink, orange accent),
-  inspired by the status view of the Mole app. Mockup: `docs/mockups/core.html`.
-- New app icon and logo, based on the two circular arrows of the Work-Feedback
-  Loop. Drafts: `docs/mockups/logo.html`.
-- The design must survive a realistic data volume (many projects, hundreds of
-  tickets, long names), settings, and further screens. The mockup has a
-  "large data" switch and a settings screen for that.
-- Stress test findings: more than five projects don't fit as pills, so the
-  nav switches to "All" plus a project list. Unremarkable tickets sit below a
-  divider and start collapsed. Long titles truncate on one line.
-- With the plain P85 rule, about one ticket in five gets flagged (41 of 186 in
-  the large sample). Too many to discuss in a refinement. The "stands out"
-  rules need to be stricter or ranked. To decide before building.
+- [ ] Delete in frontend and server: dashboard, Flow, Health, Trends, Forecast,
+      AI Insights and LLM routes, plugin system, demo data, charts (recharts).
+- [ ] Reduce Radix to what the new screens need (Dialog, Popover, or native elements).
+      Update `src/test/radix-single-instance.test.ts`.
+- [ ] Tests follow. The calculation tests stay.
+- [ ] Release workflow: .deb only, drop rpm and the Arch job.
+- [ ] Close the issues that belong to cut features (see "Issues").
+
+### W4 · Build
+
+- [ ] New app shell (top bar, no sidebar) and the screens from the mockup, per `docs/STYLEGUIDE.md`.
+- [ ] Ship Bricolage Grotesque and IBM Plex Mono as woff2 (OFL), from `wfl-landingpage/static/fonts/`.
+- [ ] New app icon (`tauri icon`).
+- [ ] CI: a macOS job in `ci.yml` that compiles and signs the sidecar and starts `--mcp` and `/health`.
+- [ ] Rewrite CLAUDE.md for the new app.
+
+### W5 · Four-bucket default (#174)
+
+- [ ] Import status categories and the resolution from Jira, and all tickets, not only Done.
+- [ ] Default config from buckets. Settings to change a bucket.
+
+### W6 · Release
+
+- [ ] Changelog (with the `nba-schreibstil` skill): what is gone, why, and how
+      to stay on the old version (download v1.12.0 from GitHub releases, click
+      "Later" in the update dialog).
+- [ ] A prominent hint in the update dialog for this release (#68).
+- [ ] README: new feature list and screenshot.
+
+### W7 · Website (`gh-pages`)
+
+- [ ] New look in the WFL brand, matching the app.
+- [ ] New text: the one job, the three signals, no dropped features.
+- [ ] Download button: macOS, Windows, Linux .deb only.
+- [ ] New screenshot (`assets/screenshot.png`) and logo.
+
+### Later
+
+- [ ] CSV import and the multi-importer (#175), as a plain TS module in the server.
+- [ ] Mapping files for third-party importers.
+- [ ] Consent-based example data from users.
+
+## Open decisions
+
+- "Stands out" rules: thresholds, ranking, cap. In W1.
+- App icon: draft 2 or another. In W2.
+
+## Issues
+
+| Issue | Status in this plan |
+|---|---|
+| #174 Onboarding default config | W5. Needs an update: four buckets incl. obsolete, must work with CSV |
+| #175 Jira CSV import | Later. Needs an update: multi-importer, mapping files |
+| #68 Hint in update dialog | W6 |
+| #110 Jira URL not found | Bug, independent, stays open |
+| #43, #87 File import | Covered by #175 |
+| #90 CSV export for all views | Views are cut |
+| #91 AI system prompt | AI is cut |
+| #16 Overview report | Out of scope |
+| #42 Groups (t-shirt size, points) | Out of scope for now |
+| #64 Keyword auto-exclusion | Not planned now |
+| #11 Sponsor link | Not related, stays open |
+
+## Done so far (2026-12-01)
+
+- v1.12.0 released: update notes from `CHANGELOG.md`, delta since the installed
+  version, "What's new" after an update.
+- Type scale raised (13/15 px), Cmd/Ctrl zoom, typography guard test.
+- This plan, the WFL styleguide, the mockups (`core.html`, `logo.html`).
+- Tech stack review (above).
