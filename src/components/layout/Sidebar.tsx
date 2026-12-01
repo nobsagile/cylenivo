@@ -6,6 +6,7 @@ function openUrl(url: string) {
   else window.open(url, '_blank', 'noopener,noreferrer')
 }
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { NavLink, useNavigate, useParams } from 'react-router-dom'
 import { LayoutDashboard, Ticket, Workflow, Sparkles, Settings, Plus, AlertTriangle, MoreHorizontal, Pencil, TrendingUp, LineChart, Activity, Bug, Info, RefreshCw, HelpCircle } from 'lucide-react'
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
@@ -46,7 +47,7 @@ function formatIds(ids: string[], max = 5): string {
   return `${ids.slice(0, max).join(', ')} … (+${ids.length - max})`
 }
 
-function buildIssues(report: ImportHealthReport, cycleStart: string, cycleEnd: string, t: (key: string, opts?: Record<string, unknown>) => string): Issue[] {
+function buildIssues(report: ImportHealthReport, cycleStart: string, cycleEnd: string, t: TFunction): Issue[] {
   const issues: Issue[] = []
   const oldestYear = report.oldest_transition_date ? new Date(report.oldest_transition_date).getFullYear() : null
   const yearsOld = oldestYear ? new Date().getFullYear() - oldestYear : 0
