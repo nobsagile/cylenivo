@@ -14,7 +14,13 @@ How to write an entry:
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-01
+
+### Added
+- Zoom the whole app in and out with Cmd + plus and Cmd + minus (Ctrl on Windows and Linux).
+
 ### Changed
+- Text across the app is larger and easier to read, charts included.
 - The update dialog and the "What's new" dialog are wider and taller, so you read more without scrolling.
 
 ## [1.12.0] - 2026-12-01
