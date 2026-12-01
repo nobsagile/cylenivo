@@ -30,6 +30,8 @@ import {
 import type { ImportHealthReport, SourceConnection, PluginManifest } from '@/types'
 import type { Update } from '@tauri-apps/plugin-updater'
 import { UpdateDialog } from '@/components/UpdateDialog'
+import { WhatsNewDialog } from '@/components/WhatsNewDialog'
+import { useWhatsNew } from '@/hooks/useWhatsNew'
 import RefreshDialog from '@/components/connections/RefreshDialog'
 import RefreshAllDialog, { type RefreshJob } from '@/components/connections/RefreshAllDialog'
 import { canRefreshUnattended } from '@/lib/refreshDataset'
@@ -271,6 +273,7 @@ export function Sidebar() {
   const [healthOpen, setHealthOpen] = useState(false)
   const [appVersion, setAppVersion] = useState<string>(__APP_VERSION__)
   const [pendingUpdate, setPendingUpdate] = useState<Update | null>(null)
+  const whatsNew = useWhatsNew()
   const [refreshJobs, setRefreshJobs] = useState<RefreshJob[] | null>(null)
 
   useEffect(() => {
@@ -476,6 +479,9 @@ export function Sidebar() {
       )}
       {pendingUpdate && (
         <UpdateDialog update={pendingUpdate} onClose={() => setPendingUpdate(null)} />
+      )}
+      {!pendingUpdate && whatsNew.delta && (
+        <WhatsNewDialog version={whatsNew.version} delta={whatsNew.delta} onClose={whatsNew.dismiss} />
       )}
     </aside>
   )

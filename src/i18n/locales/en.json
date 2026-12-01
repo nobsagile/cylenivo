@@ -844,6 +844,24 @@
     "install": "Install & Restart",
     "later": "Later",
     "downloading": "Downloading…",
-    "viewChangelog": "View changelog on GitHub"
+    "viewChangelog": "View changelog on GitHub",
+    "since": "Changes since your version {{version}}:"
+  },
+  "whatsNew": {
+    "title": "What's new in Cylenivo {{version}}",
+    "close": "Got it"
+  },
+  "releaseNotes": {
+    "highlights": "New",
+    "version": "Version {{version}}",
+    "truncated": "Your version is older than these notes. The full changelog on GitHub has the rest.",
+    "sections": {
+      "added": "Added",
+      "changed": "Changed",
+      "fixed": "Fixed",
+      "security": "Security",
+      "removed": "Removed",
+      "deprecated": "Deprecated"
+    }
   }
 }
