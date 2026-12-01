@@ -40,3 +40,18 @@ globalThis.matchMedia ??= ((query: string) => ({
   removeEventListener: () => {},
   dispatchEvent: () => false,
 })) as unknown as typeof globalThis.matchMedia
+
+/**
+ * "What's new" opens a modal on first render when the app version has
+ * Highlights or Added entries in CHANGELOG.md (src/hooks/useWhatsNew.ts).
+ * A modal hides everything behind it from getByRole, so every test that
+ * renders the Sidebar broke the moment the version moved to 1.12.0, and only
+ * in the release build. Mark the current version as seen; useWhatsNew's own
+ * tests exercise the decision directly.
+ */
+import { beforeEach } from 'vitest'
+import { WHATS_NEW_STORAGE_KEY } from '@/hooks/useWhatsNew'
+
+beforeEach(() => {
+  localStorage.setItem(WHATS_NEW_STORAGE_KEY, __APP_VERSION__)
+})

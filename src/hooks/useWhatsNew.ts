@@ -10,14 +10,14 @@ import {
   type ReleaseDelta,
 } from '@/lib/changelog'
 
-const STORAGE_KEY = 'cylenivo.lastSeenVersion'
+export const WHATS_NEW_STORAGE_KEY = 'cylenivo.lastSeenVersion'
 
 function readLastSeen(): string | null {
-  try { return localStorage.getItem(STORAGE_KEY) } catch { return null }
+  try { return localStorage.getItem(WHATS_NEW_STORAGE_KEY) } catch { return null }
 }
 
 function writeLastSeen(version: string) {
-  try { localStorage.setItem(STORAGE_KEY, version) } catch { /* storage blocked: show again next start */ }
+  try { localStorage.setItem(WHATS_NEW_STORAGE_KEY, version) } catch { /* storage blocked: show again next start */ }
 }
 
 /**
