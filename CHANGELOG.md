@@ -14,6 +14,8 @@ How to write an entry:
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-01
+
 ### Added
 - The update dialog now lists every change since the version you have installed, new features first. Skipped a few updates? You now see all of them.
 - After an update, Cylenivo shows once what is new.
