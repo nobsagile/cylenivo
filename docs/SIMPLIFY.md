@@ -2,7 +2,7 @@
 
 Decided on 2026-12-01. Cylenivo stays, but gets much smaller and a new look.
 **This file is the work plan.** Decisions, packages and open questions live
-here. Tick things off here, not in chat.
+here. Tick things off here, not in chat. Public summary: epic #176.
 
 ## New here? Start like this
 
@@ -158,12 +158,12 @@ for a refinement. Before more design or code:
 ### W6 · Release
 
 - [ ] Changelog (with the `nba-schreibstil` skill): what is gone, why, and how
-      to stay on the old version (download v1.12.0 from GitHub releases, click
-      "Later" in the update dialog).
+      to stay on the old version (download v1.13.0, the last full version, from
+      GitHub releases, click "Later" in the update dialog).
 - [ ] A prominent hint in the update dialog for this release (#68).
 - [ ] README: new feature list and screenshot.
 
-### W7 · Website (`gh-pages`)
+### W7 · Website (`gh-pages`, #177)
 
 - [ ] New look in the WFL brand, matching the app.
 - [ ] New text: the one job, the three signals, no dropped features.
@@ -183,24 +183,27 @@ for a refinement. Before more design or code:
 
 ## Issues
 
-| Issue | Status in this plan |
+Open:
+
+| Issue | In this plan |
 |---|---|
-| #174 Onboarding default config | W5. Needs an update: four buckets incl. obsolete, must work with CSV |
-| #175 Jira CSV import | Later. Needs an update: multi-importer, mapping files |
+| #176 Simplify Cylenivo (epic) | this file |
+| #177 Website | W7 |
+| #174 Onboarding default config | W5. Commented: four buckets incl. obsolete, CSV-compatible |
+| #175 Jira CSV import | Later. Commented: one import door, mapping files |
 | #68 Hint in update dialog | W6 |
-| #110 Jira URL not found | Bug, independent, stays open |
-| #43, #87 File import | Covered by #175 |
-| #90 CSV export for all views | Views are cut |
-| #91 AI system prompt | AI is cut |
-| #16 Overview report | Out of scope |
-| #42 Groups (t-shirt size, points) | Out of scope for now |
-| #64 Keyword auto-exclusion | Not planned now |
-| #11 Sponsor link | Not related, stays open |
+| #110 Jira URL not found | Bug, independent |
+| #11 Sponsor link | Not related |
+
+Closed on 2026-12-01 as not planned, each with a comment: #43 and #87 (covered
+by #175), #90, #91, #16 (cut features), #42 (out of scope for now), #64
+(covered by the Obsolete bucket).
 
 ## Done so far (2026-12-01)
 
 - v1.12.0 released: update notes from `CHANGELOG.md`, delta since the installed
   version, "What's new" after an update.
-- Type scale raised (13/15 px), Cmd/Ctrl zoom, typography guard test.
+- v1.13.0 released: type scale raised (13/15 px), Cmd/Ctrl zoom, typography
+  guard test, smaller release notes dialogs. This is the last full version.
 - This plan, the WFL styleguide, the mockups (`core.html`, `logo.html`).
 - Tech stack review (above).
