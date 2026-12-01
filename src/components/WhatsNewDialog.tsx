@@ -15,11 +15,11 @@ export function WhatsNewDialog({ version, delta, onClose }: Props) {
   const { t } = useTranslation()
   return (
     <Dialog open onOpenChange={(o) => { if (!o) onClose() }}>
-      <DialogContent className="max-w-md bg-white">
+      <DialogContent className="max-w-lg bg-white">
         <DialogHeader>
           <DialogTitle>{t('whatsNew.title', { version })}</DialogTitle>
         </DialogHeader>
-        <div className="max-h-96 overflow-y-auto mt-2 pr-1">
+        <div className="max-h-[60vh] overflow-y-auto mt-2 pr-1">
           <ReleaseNotes delta={delta} />
         </div>
         <button

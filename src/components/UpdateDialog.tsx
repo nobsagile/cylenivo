@@ -37,7 +37,7 @@ export function UpdateDialog({ update, onClose }: Props) {
 
   return (
     <Dialog open onOpenChange={(o) => { if (!o && !installing) onClose() }}>
-      <DialogContent className="max-w-md bg-white">
+      <DialogContent className="max-w-lg bg-white">
         <DialogHeader>
           <DialogTitle>{t('update.available')}</DialogTitle>
         </DialogHeader>
@@ -49,7 +49,7 @@ export function UpdateDialog({ update, onClose }: Props) {
             <p className="text-xs text-gray-400 mt-1">
               {t('update.since', { version: update.currentVersion })}
             </p>
-            <div className="max-h-80 overflow-y-auto mt-2 pr-1">
+            <div className="max-h-[60vh] overflow-y-auto mt-2 pr-1">
               <ReleaseNotes delta={delta} />
             </div>
           </>

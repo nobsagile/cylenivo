@@ -14,6 +14,9 @@ How to write an entry:
 
 ## [Unreleased]
 
+### Changed
+- The update dialog and the "What's new" dialog are wider and taller, so you read more without scrolling.
+
 ## [1.12.0] - 2026-12-01
 
 ### Added
