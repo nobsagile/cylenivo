@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-look="wfl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylenivo Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!--
+  Mockup of the slimmed Cylenivo (docs/SIMPLIFY.md). Look: D, WFL brand
+  (docs/STYLEGUIDE.md). C, warm light, stays switchable for comparison.
+  All data is invented. Bottom bar (mockup only): switch between a small
+  sample and a large data set, to test long names and many tickets.
+  The gear top right opens the settings screen.
+-->
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    --radius: 14px;
+    --bg: #f4efe6; --bg-grad: linear-gradient(180deg, #ece2cf 0%, #f4efe6 240px);
+    --card: #fbf8f2; --card-border: #e3d9c6;
+    --ink: #2a2318; --ink-2: #5e5241; --ink-3: #8c7e68;
+    --label: #6e6150; --accent: #b8651d; --accent-ink: #fff;
+    --good: #2f8a5c; --warn: #b8651d; --bad: #b9442f;
+    --chip: #efe7d8; --row-hover: #f3ece0;
+    --bar-track: #e9e0cf; --bar: #bfae93; --pill-active: #2a2318; --pill-active-ink: #fbf8f2;
+    --brand-ink: #1d2d35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: var(--font); color: var(--ink); background: var(--bg-grad); background-color: var(--bg); font-size: 15px; line-height: 1.4; min-height: 100vh; font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 80px; }
+  button { font: inherit; }
+
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; min-width: 190px; cursor: pointer; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav { margin: 0 auto; position: relative; }
+  .pills { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--card); border: 1px solid var(--card-border); }
+  .pill { border: 0; background: transparent; color: var(--ink-2); font-weight: 550; padding: 8px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .pill:hover { color: var(--ink); }
+  .pill.active { background: var(--pill-active); color: var(--pill-active-ink); }
+  .pill .n { font-size: 12px; opacity: .6; margin-left: 5px; }
+  .menu { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); width: 340px; max-height: 420px; overflow-y: auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; box-shadow: 0 14px 40px rgba(60,40,10,.15); padding: 6px; display: none; z-index: 5; }
+  .menu.open { display: block; }
+  .menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; padding: 9px 12px; border-radius: 8px; text-align: left; cursor: pointer; color: var(--ink); }
+  .menu button:hover, .menu button.active { background: var(--row-hover); }
+  .menu .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu .nm small { color: var(--ink-3); margin-left: 6px; }
+  .menu .ct { color: var(--ink-3); font-size: 13px; }
+  .topright { display: flex; align-items: center; gap: 10px; min-width: 190px; justify-content: flex-end; }
+  .btn { border: 1px solid var(--card-border); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 550; padding: 7px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; }
+  .btn:hover { border-color: var(--ink-3); }
+  .btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: var(--pill-active); }
+  .btn.round { width: 34px; height: 34px; padding: 0; justify-content: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+
+  .since { display: flex; align-items: baseline; gap: 14px; margin: 0 2px 18px; flex-wrap: wrap; }
+  .since h1 { font-size: 26px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
+  .datebtn { font-size: 26px; font-weight: 650; color: var(--accent); background: none; border: 0; border-bottom: 2px dashed currentColor; padding: 0; cursor: pointer; }
+  .meta { color: var(--ink-3); font-size: 13px; }
+
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 18px 20px 16px; min-height: 168px; display: flex; flex-direction: column; }
+  .card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--label); display: flex; gap: 8px; align-items: center; }
+  .label svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--chip); color: var(--ink-2); white-space: nowrap; }
+  .big { font-size: 38px; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
+  .big small { font-size: 16px; font-weight: 550; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+  .sub { margin-top: auto; padding-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .spark { display: flex; align-items: flex-end; gap: 5px; height: 36px; margin-top: 14px; }
+  .spark i { flex: 1; background: var(--bar); border-radius: 3px 3px 0 0; opacity: .55; }
+  .spark i.now { background: var(--accent); opacity: 1; }
+  .reasons { display: grid; gap: 7px; margin-top: 12px; font-size: 13px; }
+  .reasons div { display: flex; justify-content: space-between; color: var(--ink-2); }
+  .reasons b { color: var(--ink); font-weight: 650; }
+  .dist { position: relative; height: 10px; border-radius: 99px; background: var(--bar-track); margin-top: 20px; }
+  .dist b { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--ink-2); }
+  .dist b.p85 { background: var(--warn); }
+  .dist .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--good); opacity: .7; }
+  .dist-l { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+
+  .table { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; }
+  .tbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--card-border); }
+  .toggle { display: flex; gap: 4px; background: var(--chip); padding: 3px; border-radius: 8px; }
+  .toggle button { border: 0; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 550; padding: 5px 11px; border-radius: 6px; cursor: pointer; }
+  .toggle button.active { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--card-border); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--label); padding: 12px 14px; border-bottom: 1px solid var(--card-border); }
+  th.num, td.num { text-align: right; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--card-border); vertical-align: middle; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr.sel { background: var(--row-hover); }
+  td.mark { width: 20px; padding: 0 0 0 16px; }
+  td.mark span { display: block; width: 3px; height: 22px; border-radius: 2px; }
+  tr.flag td.mark span { background: var(--warn); }
+  .line1 { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+  .key { color: var(--ink-3); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
+  .title { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .type { font-size: 13px; color: var(--ink-3); flex: none; }
+  .why { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--ink-2); white-space: nowrap; }
+  .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); }
+  .ct2 { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+  .ctbar { width: 90px; height: 6px; border-radius: 99px; background: var(--bar-track); position: relative; flex: none; }
+  .ctbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--bar); }
+  .ctbar i.over { background: var(--warn); }
+  .ctbar b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink-3); }
+  .ctv { min-width: 56px; text-align: right; font-weight: 600; }
+  .ctv.over { color: var(--warn); }
+  .date { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+  .more td { text-align: center; color: var(--ink-2); font-size: 13px; padding: 14px; }
+  .more button { border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
+  .sep td { background: var(--bg); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--label); padding: 9px 14px 9px 36px; cursor: default; }
+
+  .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 440px; background: var(--bg); border-left: 1px solid var(--card-border); box-shadow: -20px 0 60px rgba(60,40,10,.15); transform: translateX(100%); transition: transform .2s ease; padding: 24px; overflow-y: auto; z-index: 6; }
+  .drawer.open { transform: none; }
+  .drawer .close { float: right; }
+  .drawer h2 { font-size: 20px; margin: 6px 0 8px; font-weight: 650; }
+  .lane { display: flex; height: 30px; border-radius: 8px; overflow: hidden; margin: 18px 0 8px; }
+  .lane i { display: block; height: 100%; border-right: 2px solid var(--bg); }
+  .legend { display: grid; gap: 10px; margin-top: 18px; }
+  .lg { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 10px; align-items: center; font-size: 14px; }
+  .lg .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .lg .usual { color: var(--ink-3); font-size: 13px; min-width: 92px; text-align: right; }
+  .lg .v { font-weight: 650; min-width: 52px; text-align: right; }
+  .lg.warn .v { color: var(--warn); }
+  .path { margin-top: 22px; font-size: 13px; color: var(--ink-2); line-height: 1.9; }
+  .path .back { color: var(--bad); font-weight: 650; }
+  .note { margin-top: 26px; font-size: 13px; color: var(--ink-3); }
+
+  /* Settings */
+  .settings { display: none; max-width: 860px; margin: 0 auto; }
+  body.show-settings .settings { display: block; }
+  body.show-settings .core { display: none; }
+  .settings h1 { font-size: 26px; font-weight: 650; margin: 0 0 18px; }
+  .sect { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .sect .label { margin-bottom: 14px; }
+  .kv { display: grid; grid-template-columns: 140px 1fr auto; gap: 10px 16px; align-items: center; font-size: 14px; }
+  .kv .k { color: var(--ink-3); }
+  .kv code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--chip); padding: 2px 6px; border-radius: 5px; }
+  .proj { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--card-border); font-size: 14px; }
+  .proj:first-of-type { border-top: 0; }
+  .proj .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj .nm small { color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+  .bucket-edit { margin-top: 10px; padding: 16px; background: var(--bg); border-radius: 10px; }
+  .bucket-edit p { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+  .st { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 6px 0; font-size: 14px; }
+  .st .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st .auto { font-size: 12px; color: var(--ink-3); margin-left: 6px; }
+  .seg { display: flex; gap: 2px; background: var(--chip); padding: 3px; border-radius: 8px; }
+  .seg button { border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--card-border); }
+  .seg button.on.obs { color: var(--ink-3); text-decoration: line-through; }
+  details { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+
+
+  /* D: WFL brand, after no-bullshit-agile.de/wfl/ and /agil-verstehen/.
+     Tokens copied from the site's :root (--tinte, --signal, --brett, --linie). */
+  html[data-look="wfl"] {
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --radius: 3px;
+    --bg: #ffffff; --bg-grad: #ffffff;
+    --card: #ffffff; --card-border: #dae0e2;
+    --ink: #1d2d35; --ink-2: #33454e; --ink-3: #5d6f78;
+    --label: #5d6f78; --accent: #2e7788; --accent-ink: #fff;
+    --good: #2e7788; --warn: #c2571a; --bad: #b3261e;
+    --chip: #f1f4f5; --row-hover: #f1f4f5;
+    --bar-track: #e6ebed; --bar: #9fb0b7; --pill-active: #1d2d35; --pill-active-ink: #fff;
+  }
+  html[data-look="wfl"] .since h1, html[data-look="wfl"] .datebtn, html[data-look="wfl"] .big,
+  html[data-look="wfl"] .settings h1, html[data-look="wfl"] .drawer h2, html[data-look="wfl"] .brand { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+  html[data-look="wfl"] .label, html[data-look="wfl"] th, html[data-look="wfl"] .key, html[data-look="wfl"] .date,
+  html[data-look="wfl"] .meta, html[data-look="wfl"] .badge, html[data-look="wfl"] .chip, html[data-look="wfl"] .ctv { font-family: var(--mono); letter-spacing: 0; }
+  html[data-look="wfl"] .label, html[data-look="wfl"] th { text-transform: none; font-weight: 600; }
+  html[data-look="wfl"] .pills, html[data-look="wfl"] .pill, html[data-look="wfl"] .btn, html[data-look="wfl"] .toggle, html[data-look="wfl"] .toggle button,
+  html[data-look="wfl"] .seg, html[data-look="wfl"] .seg button, html[data-look="wfl"] .chip, html[data-look="wfl"] .badge, html[data-look="wfl"] .menu { border-radius: 2px; }
+  html[data-look="wfl"] .card, html[data-look="wfl"] .sect { background: #f1f4f5; border-color: transparent; }
+  html[data-look="wfl"] .table { border-color: #dae0e2; }
+  html[data-look="wfl"] .datebtn { border-bottom-style: solid; }
+  html[data-look="wfl"] .top { border-bottom: 1px solid #dae0e2; padding-bottom: 18px; }
+  html[data-look="wfl"] .brand-bottom { stroke: #1d2d35; }
+  html[data-look="wfl"] .spark i.now { background: #2e7788; }
+  html[data-look="wfl"] .big { font-size: 36px; }
+  html[data-look="wfl"] .since h1, html[data-look="wfl"] .datebtn, html[data-look="wfl"] .settings h1 { font-size: 24px; }
+
+  .mockbar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #2a2318; box-shadow: 0 6px 24px rgba(0,0,0,.25); z-index: 10; }
+  .mockbar button { border: 0; background: transparent; color: #cbbfa8; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .mockbar button.active { background: #fbf8f2; color: #2a2318; }
+  html[data-look="wfl"] .mockbar { border-radius: 3px; background: #1d2d35; }
+  html[data-look="wfl"] .mockbar button { border-radius: 2px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="loop-top" viewBox="60 140 480 320"><path d="M 106.72 248.57 A 200 200 0 0 1 493.28 248.57" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 516.61 198.77 L 493.28 248.57 L 448.28 216.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="loop-bottom" viewBox="60 140 480 320"><path d="M 493.54 350.41 A 200 200 0 0 1 106.46 350.41" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 82.87 400.10 L 106.46 350.41 L 151.29 382.27" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand" id="home"><svg viewBox="0 0 100 100"><use href="#loop-top" width="100" height="100" stroke="#1d2d35" stroke-width="34"/><use class="brand-bottom" href="#loop-bottom" width="100" height="100" stroke="#b8651d" stroke-width="34"/></svg>Cylenivo</div>
+    <nav class="nav"><div class="pills" id="projects"></div><div class="menu" id="menu"></div></nav>
+    <div class="topright">
+      <button class="btn"><span class="dot"></span>Refreshed 09:12</button>
+      <button class="btn round" id="gear" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="core">
+    <div class="since">
+      <h1>Finished since</h1>
+      <button class="datebtn">Mon, 17 Nov</button>
+      <span class="meta">14 days · compared with the 26 weeks before</span>
+    </div>
+    <section class="cards">
+      <div class="card">
+        <div class="card-h"><span class="label"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>Finished</span><span class="badge" id="c-done-badge"></span></div>
+        <div class="big"><span id="c-done"></span><small>tickets</small></div>
+        <div class="spark"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:52%"></i><i class="now" style="height:72%"></i><i class="now" style="height:66%"></i></div>
+        <div class="sub">Per week, last 8 weeks</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Cycle time</span><span class="badge">median</span></div>
+        <div class="big"><span id="c-med"></span><small>days</small></div>
+        <div class="dist"><span class="fill" style="width:34%"></span><b style="left:30%"></b><b class="p85" style="left:68%"></b></div>
+        <div class="dist-l"><span>usual 3.9 d</span><span style="color:var(--accent)">P85 9.5 d</span></div>
+        <div class="sub">Doing → Done</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="label" style="color:var(--warn)"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Stands out</span><span class="badge">look at these</span></div>
+        <div class="big" style="color:var(--warn)"><span id="c-flag"></span><small>tickets</small></div>
+        <div class="reasons" id="c-reasons"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8"/></svg>Obsolete</span><span class="badge">not counted</span></div>
+        <div class="big"><span id="c-obs"></span><small>tickets</small></div>
+        <div class="sub">Closed as won't do or duplicate. Left out of every number above.</div>
+      </div>
+    </section>
+    <section class="table">
+      <div class="tbar">
+        <span class="label">Tickets <span id="count" style="opacity:.6"></span></span>
+        <div class="toggle" id="filter"><button class="active" data-f="all">All finished</button><button data-f="flag">Stands out</button></div>
+      </div>
+      <table>
+        <colgroup><col style="width:20px"><col><col style="width:200px"><col style="width:100px"></colgroup>
+        <thead><tr><th></th><th>Ticket</th><th class="num">Cycle time</th><th class="num">Finished</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <main class="settings">
+    <h1>Settings</h1>
+    <section class="sect">
+      <div class="label">Jira connection</div>
+      <div class="kv">
+        <span class="k">Site</span><span><code>https://example.atlassian.net</code></span><button class="btn">Change</button>
+        <span class="k">Account</span><span>you@example.com</span><span></span>
+        <span class="k">API token</span><span>•••••••• saved on this computer</span><button class="btn">Test</button>
+      </div>
+    </section>
+    <section class="sect">
+      <div class="label">Projects</div>
+      <div id="proj-list"></div>
+      <div style="margin-top:12px"><button class="btn">+ Add project</button></div>
+    </section>
+    <section class="sect">
+      <div class="label">App</div>
+      <div class="kv">
+        <span class="k">Version</span><span>1.13.0 · up to date</span><button class="btn">Check for updates</button>
+        <span class="k">Data</span><span><code>~/Library/Application Support/cylenivo</code></span><button class="btn">Show</button>
+        <span class="k">AI assistants</span><span>MCP server for Claude, Cursor, LM Studio, VS Code</span><button class="btn">Set up</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer">
+  <button class="btn close" id="close">Close</button>
+  <div class="key" id="d-key"></div>
+  <h2 id="d-title"></h2>
+  <div class="why" id="d-why"></div>
+  <div class="lane" id="d-lane"></div>
+  <div class="dist-l"><span>Doing started</span><span id="d-total"></span></div>
+  <div class="legend" id="d-legend"></div>
+  <div class="path" id="d-path"></div>
+  <p class="note">Usual = median time in that status for tickets of this project, last 26 weeks.</p>
+</aside>
+
+<nav class="mockbar" id="mockbar">
+  <button data-look="wfl" class="active">D · WFL brand</button>
+  <button data-look="paper">C · Warm light (old)</button>
+  <span style="width:1px;background:#5e5241;margin:4px 6px"></span>
+  <button data-d="small" class="active">Sample data</button>
+  <button data-d="large">Large: 11 projects, 186 tickets</button>
+</nav>
+
+<script>
+const P85 = 9.5, MAX = 24
+const COLORS = ['#9aa7b5','#5aa77f','#d49a52','#6f97c8','#a98bc9','#c9816f','#8fb39a','#c7b36a']
+const USUAL_BY_NAME = {}
+
+// ---- small sample ----
+const smallProjects = [['SHOP','Web shop'],['API','Public API'],['APP','Mobile app']]
+const smallTickets = [
+  { k:'SHOP-412', p:'SHOP', t:'Checkout fails for saved PayPal accounts', ty:'Bug', ct:14.6, d:'28 Nov', seg:[['In Dev',3.9],['Review',8.1],['QA',2.6]] },
+  { k:'API-233', p:'API', t:'Rate limit per API key instead of per IP', ty:'Story', ct:11.2, d:'26 Nov', seg:[['In Dev',4.1],['Review',1.0],['QA',1.8],['In Dev',2.9],['QA',1.4]], back:3 },
+  { k:'APP-88', p:'APP', t:'Offline mode for the shopping list', ty:'Story', ct:10.1, d:'21 Nov', seg:[['In Dev',6.8],['Review',1.9],['QA',1.4]] },
+  { k:'SHOP-430', p:'SHOP', t:'Show delivery date on product page', ty:'Story', ct:6.4, d:'25 Nov', seg:[['In Dev',2.0],['Review',0.8],['In Dev',2.2],['Review',0.6],['QA',0.8]], back:2 },
+  { k:'API-241', p:'API', t:'Webhook retries with backoff', ty:'Task', ct:7.9, d:'24 Nov', seg:[['In Dev',1.4],['Waiting',5.3],['Review',0.6],['QA',0.6]] },
+  { k:'SHOP-419', p:'SHOP', t:'Coupon codes are case sensitive', ty:'Bug', ct:1.3, d:'18 Nov', seg:[['In Dev',0.7],['Review',0.3],['QA',0.3]] },
+  { k:'API-229', p:'API', t:'Pagination for /orders', ty:'Story', ct:3.8, d:'19 Nov', seg:[['In Dev',2.4],['Review',0.7],['QA',0.7]] },
+  { k:'SHOP-425', p:'SHOP', t:'Newsletter opt-in on signup', ty:'Story', ct:4.4, d:'20 Nov', seg:[['In Dev',2.9],['Review',0.8],['QA',0.7]] },
+  { k:'APP-91', p:'APP', t:'Dark mode icons too faint', ty:'Bug', ct:0.9, d:'21 Nov', seg:[['In Dev',0.5],['Review',0.2],['QA',0.2]] },
+  { k:'API-236', p:'API', t:'Log request IDs in error responses', ty:'Task', ct:2.1, d:'24 Nov', seg:[['In Dev',1.3],['Review',0.4],['QA',0.4]] },
+  { k:'SHOP-433', p:'SHOP', t:'Sort search results by price', ty:'Story', ct:5.0, d:'27 Nov', seg:[['In Dev',3.1],['Review',1.1],['QA',0.8]] },
+  { k:'APP-94', p:'APP', t:'Push notification for order shipped', ty:'Story', ct:3.3, d:'28 Nov', seg:[['In Dev',2.0],['Review',0.6],['QA',0.7]] },
+]
+const smallUsual = { 'In Dev':2.6, 'Review':1.2, 'QA':0.9, 'Waiting':0.4 }
+
+// ---- large, generated: long names, many statuses ----
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647 }
+const largeProjects = [
+  ['SHOP','Web shop'],['API','Public API'],['APP','Mobile app'],['CPR','Customer portal relaunch 2027 incl. legacy migration'],
+  ['DATA','Data platform'],['INFRA','Infrastructure and operations'],['PAY','Payments'],['SRCH','Search'],
+  ['BILLING','Billing and invoicing for enterprise customers'],['MKT','Marketing site'],['OPS','Internal tools'],
+]
+const longStatuses = ['Ready for Development','In Development','Code Review','Waiting for customer feedback (external)','QA on staging','Ready for Release']
+const largeUsual = { 'Ready for Development':0.8, 'In Development':2.9, 'Code Review':1.1, 'Waiting for customer feedback (external)':1.5, 'QA on staging':1.0, 'Ready for Release':0.6 }
+const words = ['Migrate','Fix','Add','Remove','Refactor','Show','Allow','Validate','Export','Import','Sync','Cache']
+const things = ['invoice PDF generation for multi-currency accounts with partial refunds','login','search filters','order history','user roles and permissions across tenants','webhook payload','retry logic','CSV export','dashboard tiles','price rounding','legacy SOAP endpoint that three customers still call every night','address validation']
+function makeLarge() {
+  const r = rng(42), out = []
+  for (let i = 0; i < 186; i++) {
+    const [p] = largeProjects[Math.floor(r() * largeProjects.length)]
+    const seg = []
+    longStatuses.forEach(s => { if (s.startsWith('Waiting') && r() > .25) return; seg.push([s, +(largeUsual[s] * (0.3 + r() * 1.6)).toFixed(1)]) })
+    let back
+    if (r() < .08) { back = seg.length; seg.push(['In Development', +(r() * 3).toFixed(1)]); seg.push(['QA on staging', +(r() * 1.2).toFixed(1)]) }
+    if (r() < .07) { const j = Math.floor(r() * seg.length); seg[j][1] = +(seg[j][1] + largeUsual[seg[j][0]] * (3 + r() * 4)).toFixed(1) }
+    const ct = +seg.reduce((s, [, d]) => s + d, 0).toFixed(1)
+    out.push({ k:`${p}-${100 + i}`, p, t:`${words[Math.floor(r()*words.length)]} ${things[Math.floor(r()*things.length)]}`, ty:['Story','Bug','Task'][Math.floor(r()*3)], ct, d:`${17 + Math.floor(r()*13)} Nov`, seg, back })
+  }
+  return out
+}
+
+let data = 'small', project = 'all', filter = 'all', expanded = false
+let projects, tickets, USUAL
+const $ = s => document.querySelector(s)
+
+function reasons(t) {
+  const why = []
+  if (t.ct > P85) why.push(['warn', `${t.ct.toFixed(1)} d · above P85`])
+  if (t.back) why.push(['bad', `went back ${t.seg[t.back - 1][0]} → ${t.seg[t.back][0]}`])
+  const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d)
+  for (const [s, d] of Object.entries(per)) if (d > USUAL[s] * 3 && d > 2) why.push(['warn', `${d.toFixed(1)} d in ${s} · usual ${USUAL[s]} d`])
+  return why
+}
+
+function load() {
+  projects = data === 'small' ? smallProjects : largeProjects
+  tickets = data === 'small' ? smallTickets : makeLarge()
+  USUAL = data === 'small' ? smallUsual : largeUsual
+  tickets.forEach(t => t.why = reasons(t))
+  project = 'all'; expanded = false
+  renderNav(); render()
+}
+
+function renderNav() {
+  const counts = Object.fromEntries(projects.map(([k]) => [k, tickets.filter(t => t.p === k).length]))
+  const cur = projects.find(([k]) => k === project)
+  if (projects.length <= 5) {
+    $('#projects').innerHTML = `<button class="pill ${project==='all'?'active':''}" data-p="all">All projects<span class="n">${tickets.length}</span></button>` +
+      projects.map(([k]) => `<button class="pill ${project===k?'active':''}" data-p="${k}">${k}<span class="n">${counts[k]}</span></button>`).join('')
+    $('#menu').innerHTML = ''
+  } else {
+    // Many projects: "All" plus one pill that opens a list. Pills don't scale past ~5.
+    $('#projects').innerHTML = `<button class="pill ${project==='all'?'active':''}" data-p="all">All projects<span class="n">${tickets.length}</span></button>` +
+      `<button class="pill ${cur?'active':''}" data-menu="1">${cur ? cur[0] + `<span class="n">${counts[cur[0]]}</span>` : `${projects.length} projects`} ▾</button>`
+    $('#menu').innerHTML = projects.map(([k, n]) => `<button data-p="${k}" class="${project===k?'active':''}"><span class="nm">${k}<small>${n}</small></span><span class="ct">${counts[k]}</span></button>`).join('')
+  }
+}
+
+function render() {
+  const inProj = tickets.filter(t => project === 'all' || t.p === project)
+  const flagged = inProj.filter(t => t.why.length).sort((a, b) => b.ct - a.ct)
+  const calm = inProj.filter(t => !t.why.length).sort((a, b) => b.ct - a.ct)
+  $('#c-done').textContent = inProj.length
+  $('#c-done-badge').textContent = data === 'small' ? '+2 vs. usual' : '+11 vs. usual'
+  const sorted = inProj.map(t => t.ct).sort((a, b) => a - b)
+  $('#c-med').textContent = (sorted[Math.floor(sorted.length / 2)] || 0).toFixed(1)
+  $('#c-flag').textContent = flagged.length
+  $('#c-obs').textContent = data === 'small' ? 4 : 23
+  const n = w => inProj.filter(t => t.why.some(([, s]) => s.includes(w))).length
+  $('#c-reasons').innerHTML = `<div>Cycle time above P85 <b>${n('above P85')}</b></div><div>Went backwards <b>${n('went back')}</b></div><div>Long in one status <b>${n(' in ')}</b></div>`
+  $('#count').textContent = `(${filter === 'flag' ? flagged.length : inProj.length})`
+
+  const row = t => `<tr class="${t.why.length ? 'flag' : ''}" data-k="${t.k}"><td class="mark"><span></span></td>
+    <td><div class="line1"><span class="key">${t.k}</span><span class="title" title="${t.t}">${t.t}</span><span class="type">${t.ty}</span></div>
+    ${t.why.length ? `<div class="why">${t.why.map(([c, s]) => `<span class="chip ${c}">${s}</span>`).join('')}</div>` : ''}</td>
+    <td class="num"><div class="ct2"><span class="ctbar"><i class="${t.ct > P85 ? 'over' : ''}" style="width:${Math.min(100, t.ct / MAX * 100)}%"></i><b style="left:${P85 / MAX * 100}%"></b></span><span class="ctv ${t.ct > P85 ? 'over' : ''}">${t.ct.toFixed(1)} d</span></div></td>
+    <td class="num date">${t.d}</td></tr>`
+  let html = flagged.map(row).join('')
+  if (filter === 'all' && calm.length) {
+    // Unremarkable tickets come after a divider and start collapsed when there are many.
+    const SHOW = 8, shown = expanded ? calm : calm.slice(0, SHOW)
+    html += `<tr class="sep"><td colspan="4">Nothing unusual · ${calm.length}</td></tr>` + shown.map(row).join('')
+    if (!expanded && calm.length > SHOW) html += `<tr class="more"><td colspan="4"><button id="more">Show ${calm.length - SHOW} more</button></td></tr>`
+  }
+  $('#rows').innerHTML = html
+}
+
+function openDetail(k) {
+  const t = tickets.find(x => x.k === k); if (!t) return
+  document.querySelectorAll('tbody tr').forEach(r => r.classList.toggle('sel', r.dataset.k === k))
+  $('#d-key').textContent = `${t.k} · ${t.ty} · ${projects.find(([p]) => p === t.p)[1]}`
+  $('#d-title').textContent = t.t
+  $('#d-why').innerHTML = t.why.map(([c, s]) => `<span class="chip ${c}">${s}</span>`).join('') || '<span class="chip">Nothing unusual</span>'
+  const names = [...new Set(t.seg.map(([s]) => s))]
+  const col = s => COLORS[names.indexOf(s) % COLORS.length]
+  const total = t.seg.reduce((s, [, d]) => s + d, 0)
+  $('#d-lane').innerHTML = t.seg.map(([s, d]) => `<i title="${s} ${d} d" style="width:${d / total * 100}%;background:${col(s)}"></i>`).join('')
+  $('#d-total').textContent = `${t.ct.toFixed(1)} days to Done`
+  const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d)
+  $('#d-legend').innerHTML = Object.entries(per).map(([s, d]) => `<div class="lg ${d > USUAL[s] * 3 && d > 2 ? 'warn' : ''}"><span class="sw" style="background:${col(s)}"></span><span>${s}</span><span class="usual">usual ${USUAL[s]} d</span><span class="v">${d.toFixed(1)} d</span></div>`).join('')
+  $('#d-path').innerHTML = 'Path: ' + t.seg.map(([s], i) => i === t.back ? `<span class="back">↩ ${s}</span>` : s).concat('Done').join(' → ')
+  $('#drawer').classList.add('open')
+}
+
+// Settings: projects with the four-bucket default and one expanded editor.
+const buckets = ['To Do', 'Doing', 'Done', 'Obsolete']
+const statusMap = [['Backlog',0],['Ready for Development',0],['In Development',1],['Code Review',1],['Waiting for customer feedback (external)',1],['QA on staging',1],['Ready for Release',1],['Done',2],["Won't Do",3],['Duplicate',3]]
+function renderSettings() {
+  $('#proj-list').innerHTML = projects.map(([k, n], i) => `
+    <div class="proj"><span class="nm">${k}<small>${n}</small></span><span class="meta">refreshed today 09:12</span><span class="badge">4 buckets · auto</span><button class="btn" data-edit="${i}">${i === 0 ? 'Close' : 'Edit'}</button></div>
+    ${i === 0 ? `<div class="bucket-edit"><p>Cylenivo sorted every status by its Jira category. Change one if it's wrong. Cycle time runs from the first <b>Doing</b> to <b>Done</b>. <b>Obsolete</b> tickets are left out.</p>
+      ${statusMap.map(([s, b]) => `<div class="st"><span class="nm">${s}<span class="auto">auto</span></span><div class="seg">${buckets.map((x, j) => `<button class="${j === b ? 'on' : ''} ${j === 3 ? 'obs' : ''}">${x}</button>`).join('')}</div></div>`).join('')}
+      <details><summary>More precise measuring</summary><p style="margin-top:10px">Pick a different start or end status, or measure first → first or last → last. Most teams never need this.</p></details></div>` : ''}`).join('')
+}
+
+$('#rows').addEventListener('click', e => { if (e.target.id === 'more') { expanded = true; render(); return } const r = e.target.closest('tr[data-k]'); if (r) openDetail(r.dataset.k) })
+$('#close').addEventListener('click', () => { $('#drawer').classList.remove('open'); document.querySelectorAll('tr.sel').forEach(r => r.classList.remove('sel')) })
+$('#projects').addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; if (b.dataset.menu) { $('#menu').classList.toggle('open'); return } project = b.dataset.p; $('#menu').classList.remove('open'); expanded = false; renderNav(); render() })
+$('#menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; project = b.dataset.p; $('#menu').classList.remove('open'); expanded = false; renderNav(); render() })
+$('#filter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('#filter button').forEach(x => x.classList.toggle('active', x === b)); render() })
+$('#mockbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.look) { document.documentElement.dataset.look = b.dataset.look; document.querySelectorAll('#mockbar [data-look]').forEach(x => x.classList.toggle('active', x === b)); return }
+  data = b.dataset.d; document.querySelectorAll('#mockbar [data-d]').forEach(x => x.classList.toggle('active', x === b)); load(); renderSettings()
+})
+$('#gear').addEventListener('click', () => { document.body.classList.toggle('show-settings'); renderSettings() })
+$('#home').addEventListener('click', () => document.body.classList.remove('show-settings'))
+document.addEventListener('click', e => { if (!e.target.closest('.nav')) $('#menu').classList.remove('open') })
+load(); renderSettings()
+</script>
+</body>
+</html>
