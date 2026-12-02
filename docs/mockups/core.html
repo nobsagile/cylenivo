@@ -110,6 +110,33 @@
   .ctv { min-width: 56px; text-align: right; font-weight: 600; }
   .ctv.over { color: var(--warn); }
   .date { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+  .th-sub { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: 2px; }
+  .cell { font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .cell.hit { color: var(--warn); }
+  .cell.none { color: var(--ink-3); font-weight: 400; }
+  .cell.st { display: flex; gap: 10px; justify-content: space-between; min-width: 0; }
+  .cell.st.calm { color: var(--ink-3); font-weight: 500; }
+  .st-n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .st-d { flex: none; }
+  html[data-look="wfl"] .cell, html[data-look="wfl"] .th-sub { font-family: var(--mono); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 4px; }
+  .fact { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 10px 12px; }
+  .fact .label { font-size: 11px; }
+  .fact .fv { font-size: 18px; font-weight: 650; margin-top: 4px; }
+  .fact .fv.hit { color: var(--warn); }
+  .fact .fs { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .fact .fs .nw { white-space: nowrap; }
+  .jira { font-size: 13px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .dsec { margin-top: 24px; }
+  .lane-wrap { position: relative; }
+  .lane i.long { background: var(--warn) !important; }
+  .lane-back { position: absolute; top: -18px; transform: translateX(-50%); color: var(--warn); font-weight: 700; font-size: 14px; }
+  .lane-back::after { content: ''; position: absolute; left: 50%; top: 18px; width: 2px; height: 30px; background: var(--warn); }
+  .back-note { font-size: 13px; color: var(--warn); font-weight: 600; margin-top: 10px; }
+  .lane i { color: #fff; font-style: normal; font-size: 11px; font-weight: 600; line-height: 30px; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .lg.head .usual, .lg.head .v { font-size: 11px; font-weight: 700; color: var(--label); }
+  .lg.head { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--label); }
+  .lg.warn .sw { background: var(--warn) !important; }
   .more td { text-align: center; color: var(--ink-2); font-size: 13px; padding: 14px; }
   .more button { border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
   .sep td { background: var(--bg); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--label); padding: 9px 14px 9px 36px; cursor: default; }
@@ -247,8 +274,8 @@
         <div class="toggle" id="filter"><button class="active" data-f="all">All finished</button><button data-f="flag">Stands out</button></div>
       </div>
       <table>
-        <colgroup><col style="width:20px"><col><col style="width:200px"><col style="width:100px"></colgroup>
-        <thead><tr><th></th><th>Ticket</th><th class="num">Cycle time</th><th class="num">Finished</th></tr></thead>
+        <colgroup><col style="width:20px"><col><col style="width:130px"><col style="width:110px"><col style="width:230px"><col style="width:96px"></colgroup>
+        <thead><tr><th></th><th>Ticket</th><th class="num">Cycle time<span class="th-sub" id="th-usual"></span></th><th class="num">Went back</th><th>Longest status</th><th class="num">Finished</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </section>
@@ -284,12 +311,16 @@
   <button class="btn close" id="close">Close</button>
   <div class="key" id="d-key"></div>
   <h2 id="d-title"></h2>
-  <div class="why" id="d-why"></div>
-  <div class="lane" id="d-lane"></div>
-  <div class="dist-l"><span>Doing started</span><span id="d-total"></span></div>
+  <a class="jira" href="#" id="d-jira">Open in Jira ↗</a>
+  <div class="facts" id="d-facts"></div>
+  <div class="dsec">
+    <div class="label">Where the time went</div>
+    <div class="lane-wrap"><div class="lane" id="d-lane"></div><div id="d-back-mark"></div></div>
+    <div class="dist-l"><span id="d-start"></span><span id="d-end"></span></div>
+    <div class="back-note" id="d-back"></div>
+  </div>
   <div class="legend" id="d-legend"></div>
-  <div class="path" id="d-path"></div>
-  <p class="note">"Usually up to" = 85 of 100 tickets of this project spent at most this long in that status, last 26 weeks.</p>
+  <p class="note">"Usually up to" = 85 of 100 tickets of this project took at most this long, last 26 weeks.</p>
 </aside>
 
 <nav class="mockbar" id="mockbar">
@@ -302,7 +333,8 @@
 
 <script>
 const P85 = 9.5, MAX = 24
-const COLORS = ['#9aa7b5','#5aa77f','#d49a52','#6f97c8','#a98bc9','#c9816f','#8fb39a','#c7b36a']
+// No warm tones here: orange is reserved for "above usual".
+const COLORS = ['#9aa7b5','#6f97c8','#5aa77f','#a98bc9','#8fb39a','#7f8fa6','#b3bccb','#5d8aa8']
 const USUAL_BY_NAME = {}
 
 // ---- small sample ----
@@ -365,6 +397,20 @@ function reasons(t) {
   return why
 }
 
+const perStatus = t => { const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d); return per }
+// The status to show in the row: the worst long one if any, else simply the longest.
+function longest(t) {
+  const e = Object.entries(perStatus(t)).sort((a, b) => b[1] - a[1])
+  const hit = e.find(([s, d]) => longIn(s, d))
+  const [s, d] = hit || e[0]
+  return { s, d, long: !!hit }
+}
+// Mockup only: derive the start date from the finish date and the cycle time.
+function startDate(t) {
+  const day = parseInt(t.d) - Math.round(t.ct)
+  return day >= 1 ? `${day} Nov` : `${31 + day} Oct`
+}
+
 function load() {
   projects = data === 'small' ? smallProjects : largeProjects
   tickets = data === 'small' ? smallTickets : makeLarge()
@@ -404,17 +450,24 @@ function render() {
   $('#c-reasons').innerHTML = `<div>Cycle time above usual <b>${n('ct')}</b></div><div>Went backwards <b>${n('back')}</b></div><div>Long in one status <b>${n('status')}</b></div>`
   $('#count').textContent = `(${filter === 'flag' ? flagged.length : inProj.length})`
 
-  const row = t => `<tr class="${t.why.length ? 'flag' : ''}" data-k="${t.k}"><td class="mark"><span></span></td>
-    <td><div class="line1"><span class="key">${t.k}</span><span class="title" title="${t.t}">${t.t}</span><span class="type">${t.ty}</span></div>
-    ${t.why.length ? `<div class="why">${t.why.map(([c, s]) => `<span class="chip ${c}">${s}</span>`).join('')}</div>` : ''}</td>
-    <td class="num"><div class="ct2"><span class="ctbar"><i class="${t.ct > P85 ? 'over' : ''}" style="width:${Math.min(100, t.ct / MAX * 100)}%"></i><b style="left:${P85 / MAX * 100}%"></b></span><span class="ctv ${t.ct > P85 ? 'over' : ''}">${t.ct.toFixed(1)} d</span></div></td>
+  $('#th-usual').textContent = `usually ≤ ${P85} d`
+  // Concept A: one column per signal. A value, no sentence. Orange = above usual.
+  // The "usually up to" values per status live in the ticket view, not in the row.
+  const row = t => {
+    const ls = longest(t), backs = t.back ? 1 : 0
+    return `<tr class="${t.why.length ? 'flag' : ''}" data-k="${t.k}"><td class="mark"><span></span></td>
+    <td><div class="line1"><span class="key">${t.k}</span><span class="title" title="${t.t}">${t.t}</span></div></td>
+    <td class="num"><span class="cell ${t.ct > P85 ? 'hit' : ''}">${t.ct.toFixed(1)} d</span></td>
+    <td class="num"><span class="cell ${backs ? 'hit' : 'none'}">${backs ? `↩ ${backs}×` : '–'}</span></td>
+    <td><span class="cell st ${ls.long ? 'hit' : 'calm'}"><span class="st-n" title="${ls.s}">${ls.s}</span><span class="st-d">${ls.d.toFixed(1)} d</span></span></td>
     <td class="num date">${t.d}</td></tr>`
+  }
   let html = flagged.map(row).join('')
   if (filter === 'all' && calm.length) {
     // Unremarkable tickets come after a divider and start collapsed when there are many.
     const SHOW = 8, shown = expanded ? calm : calm.slice(0, SHOW)
-    html += `<tr class="sep"><td colspan="4">Nothing unusual · ${calm.length}</td></tr>` + shown.map(row).join('')
-    if (!expanded && calm.length > SHOW) html += `<tr class="more"><td colspan="4"><button id="more">Show ${calm.length - SHOW} more</button></td></tr>`
+    html += `<tr class="sep"><td colspan="6">Nothing unusual · ${calm.length}</td></tr>` + shown.map(row).join('')
+    if (!expanded && calm.length > SHOW) html += `<tr class="more"><td colspan="6"><button id="more">Show ${calm.length - SHOW} more</button></td></tr>`
   }
   $('#rows').innerHTML = html
 }
@@ -424,15 +477,26 @@ function openDetail(k) {
   document.querySelectorAll('tbody tr').forEach(r => r.classList.toggle('sel', r.dataset.k === k))
   $('#d-key').textContent = `${t.k} · ${t.ty} · ${projects.find(([p]) => p === t.p)[1]}`
   $('#d-title').textContent = t.t
-  $('#d-why').innerHTML = t.why.map(([c, s]) => `<span class="chip ${c}">${s}</span>`).join('') || '<span class="chip">Nothing unusual</span>'
+  const over = t.ct > P85
+  $('#d-facts').innerHTML =
+    `<div class="fact"><div class="label">Started</div><div class="fv">${startDate(t)}</div><div class="fs">first step into Doing</div></div>` +
+    `<div class="fact"><div class="label">Finished</div><div class="fv">${t.d}</div><div class="fs">reached Done</div></div>` +
+    `<div class="fact"><div class="label">Cycle time</div><div class="fv ${over ? 'hit' : ''}">${t.ct.toFixed(1)} d</div><div class="fs">usually up to <span class="nw">${P85} d</span></div></div>`
+  // Lane in time order. Normal statuses in calm colors, long ones orange: orange means "above usual" everywhere.
   const names = [...new Set(t.seg.map(([s]) => s))]
   const col = s => COLORS[names.indexOf(s) % COLORS.length]
+  const per = perStatus(t)
   const total = t.seg.reduce((s, [, d]) => s + d, 0)
-  $('#d-lane').innerHTML = t.seg.map(([s, d]) => `<i title="${s} ${d} d" style="width:${d / total * 100}%;background:${col(s)}"></i>`).join('')
-  $('#d-total').textContent = `${t.ct.toFixed(1)} days to Done`
-  const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d)
-  $('#d-legend').innerHTML = Object.entries(per).map(([s, d]) => `<div class="lg ${longIn(s, d) ? 'warn' : ''}"><span class="sw" style="background:${col(s)}"></span><span>${s}</span><span class="usual">usually up to ${USUAL[s]} d</span><span class="v">${d.toFixed(1)} d</span></div>`).join('')
-  $('#d-path').innerHTML = 'Path: ' + t.seg.map(([s], i) => i === t.back ? `<span class="back">↩ ${s}</span>` : s).concat('Done').join(' → ')
+  $('#d-lane').innerHTML = t.seg.map(([s, d]) => `<i class="${longIn(s, per[s]) ? 'long' : ''}" title="${s} ${d} d" style="width:${d / total * 100}%;background:${col(s)}">${d / total > .12 ? s : ''}</i>`).join('')
+  $('#d-start').textContent = `${startDate(t)} · Doing`
+  $('#d-end').textContent = `Done · ${t.d}`
+  if (t.back) {
+    const at = t.seg.slice(0, t.back).reduce((s, [, d]) => s + d, 0) / total * 100
+    $('#d-back-mark').innerHTML = `<span class="lane-back" style="left:${at}%">↩</span>`
+    $('#d-back').textContent = `↩ Went back from ${t.seg[t.back - 1][0]} to ${t.seg[t.back][0]}`
+  } else { $('#d-back-mark').innerHTML = ''; $('#d-back').textContent = '' }
+  $('#d-legend').innerHTML = `<div class="lg head"><span></span><span>Status</span><span class="usual">usually up to</span><span class="v">this ticket</span></div>` +
+    Object.entries(per).map(([s, d]) => `<div class="lg ${longIn(s, d) ? 'warn' : ''}"><span class="sw" style="background:${col(s)}"></span><span>${s}</span><span class="usual">${USUAL[s]} d</span><span class="v">${d.toFixed(1)} d</span></div>`).join('')
   $('#drawer').classList.add('open')
 }
 
