@@ -63,7 +63,12 @@ Cut means delete, not hide. Git keeps the history.
   least 10 tickets, otherwise the cycle time rule stays off.
 - Flagged tickets first, sorted by number of reasons, then cycle time. No cap.
   Then "Nothing unusual" collapsed.
-- Ticket detail as a drawer: status lane, time per status vs. usual, the path.
+- Table: one column per signal (cycle time, went back, longest status), values
+  only, no sentences. The row says *what* stands out.
+- Ticket detail as a drawer: it says *where the time went*. Key facts (started,
+  finished, cycle time), the status lane in time order with the move back marked,
+  time per status vs. "usually up to". Only the drawer shows per-status usual values.
+- Orange always means "above usual". No second signal color.
 
 ### Default config: four buckets
 
@@ -144,6 +149,8 @@ Findings (4 of our projects, weekly windows, last 12 weeks, 112 tickets finished
 ### W2 · Finish the mockup ← next
 
 - [x] Update the core screen with the rules from W1. Reasons read "usually up to X d" (= P85), no "P85" in the UI.
+- [x] Table and ticket view: one column per signal, drawer shows where the time went.
+      Design details (spacing, wrapping) come later.
 - [ ] First start: connect Jira, static example images instead of demo data.
 - [ ] Date picker for "finished since".
 - [ ] Empty states: no projects, nothing finished, nothing stands out.
