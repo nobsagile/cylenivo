@@ -227,7 +227,7 @@
         <div class="card-h"><span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Cycle time</span><span class="badge">median</span></div>
         <div class="big"><span id="c-med"></span><small>days</small></div>
         <div class="dist"><span class="fill" style="width:34%"></span><b style="left:30%"></b><b class="p85" style="left:68%"></b></div>
-        <div class="dist-l"><span>usual 3.9 d</span><span style="color:var(--accent)">P85 9.5 d</span></div>
+        <div class="dist-l"><span>before: 3.9 d</span><span style="color:var(--accent)">usually up to 9.5 d</span></div>
         <div class="sub">Doing → Done</div>
       </div>
       <div class="card">
@@ -289,7 +289,7 @@
   <div class="dist-l"><span>Doing started</span><span id="d-total"></span></div>
   <div class="legend" id="d-legend"></div>
   <div class="path" id="d-path"></div>
-  <p class="note">Usual = median time in that status for tickets of this project, last 26 weeks.</p>
+  <p class="note">"Usually up to" = 85 of 100 tickets of this project spent at most this long in that status, last 26 weeks.</p>
 </aside>
 
 <nav class="mockbar" id="mockbar">
@@ -353,12 +353,15 @@ let data = 'small', project = 'all', filter = 'all', expanded = false
 let projects, tickets, USUAL
 const $ = s => document.querySelector(s)
 
+const longIn = (s, d) => d > USUAL[s] * 2 && d > 3
+
 function reasons(t) {
   const why = []
-  if (t.ct > P85) why.push(['warn', `${t.ct.toFixed(1)} d · above P85`])
-  if (t.back) why.push(['bad', `went back ${t.seg[t.back - 1][0]} → ${t.seg[t.back][0]}`])
+  if (t.ct > P85) why.push(['warn', `cycle time ${t.ct.toFixed(1)} d · usually up to ${P85} d`, 'ct'])
+  if (t.back) why.push(['bad', `went back ${t.seg[t.back - 1][0]} → ${t.seg[t.back][0]}`, 'back'])
   const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d)
-  for (const [s, d] of Object.entries(per)) if (d > USUAL[s] * 3 && d > 2) why.push(['warn', `${d.toFixed(1)} d in ${s} · usual ${USUAL[s]} d`])
+  // W1 rule: more than 2× the status's P85 and more than 3 days. USUAL = P85 per status.
+  for (const [s, d] of Object.entries(per)) if (longIn(s, d)) why.push(['warn', `${d.toFixed(1)} d in ${s} · usually up to ${USUAL[s]} d`, 'status'])
   return why
 }
 
@@ -388,7 +391,8 @@ function renderNav() {
 
 function render() {
   const inProj = tickets.filter(t => project === 'all' || t.p === project)
-  const flagged = inProj.filter(t => t.why.length).sort((a, b) => b.ct - a.ct)
+  // W1: most reasons first, then longest cycle time
+  const flagged = inProj.filter(t => t.why.length).sort((a, b) => b.why.length - a.why.length || b.ct - a.ct)
   const calm = inProj.filter(t => !t.why.length).sort((a, b) => b.ct - a.ct)
   $('#c-done').textContent = inProj.length
   $('#c-done-badge').textContent = data === 'small' ? '+2 vs. usual' : '+11 vs. usual'
@@ -396,8 +400,8 @@ function render() {
   $('#c-med').textContent = (sorted[Math.floor(sorted.length / 2)] || 0).toFixed(1)
   $('#c-flag').textContent = flagged.length
   $('#c-obs').textContent = data === 'small' ? 4 : 23
-  const n = w => inProj.filter(t => t.why.some(([, s]) => s.includes(w))).length
-  $('#c-reasons').innerHTML = `<div>Cycle time above P85 <b>${n('above P85')}</b></div><div>Went backwards <b>${n('went back')}</b></div><div>Long in one status <b>${n(' in ')}</b></div>`
+  const n = w => inProj.filter(t => t.why.some(([, , k]) => k === w)).length
+  $('#c-reasons').innerHTML = `<div>Cycle time above usual <b>${n('ct')}</b></div><div>Went backwards <b>${n('back')}</b></div><div>Long in one status <b>${n('status')}</b></div>`
   $('#count').textContent = `(${filter === 'flag' ? flagged.length : inProj.length})`
 
   const row = t => `<tr class="${t.why.length ? 'flag' : ''}" data-k="${t.k}"><td class="mark"><span></span></td>
@@ -427,7 +431,7 @@ function openDetail(k) {
   $('#d-lane').innerHTML = t.seg.map(([s, d]) => `<i title="${s} ${d} d" style="width:${d / total * 100}%;background:${col(s)}"></i>`).join('')
   $('#d-total').textContent = `${t.ct.toFixed(1)} days to Done`
   const per = {}; t.seg.forEach(([s, d]) => per[s] = (per[s] || 0) + d)
-  $('#d-legend').innerHTML = Object.entries(per).map(([s, d]) => `<div class="lg ${d > USUAL[s] * 3 && d > 2 ? 'warn' : ''}"><span class="sw" style="background:${col(s)}"></span><span>${s}</span><span class="usual">usual ${USUAL[s]} d</span><span class="v">${d.toFixed(1)} d</span></div>`).join('')
+  $('#d-legend').innerHTML = Object.entries(per).map(([s, d]) => `<div class="lg ${longIn(s, d) ? 'warn' : ''}"><span class="sw" style="background:${col(s)}"></span><span>${s}</span><span class="usual">usually up to ${USUAL[s]} d</span><span class="v">${d.toFixed(1)} d</span></div>`).join('')
   $('#d-path').innerHTML = 'Path: ' + t.seg.map(([s], i) => i === t.back ? `<span class="back">↩ ${s}</span>` : s).concat('Done').join(' → ')
   $('#drawer').classList.add('open')
 }

@@ -143,7 +143,7 @@ Findings (4 of our projects, weekly windows, last 12 weeks, 112 tickets finished
 
 ### W2 · Finish the mockup ← next
 
-- [ ] Update the core screen with the rules from W1.
+- [x] Update the core screen with the rules from W1. Reasons read "usually up to X d" (= P85), no "P85" in the UI.
 - [ ] First start: connect Jira, static example images instead of demo data.
 - [ ] Date picker for "finished since".
 - [ ] Empty states: no projects, nothing finished, nothing stands out.
