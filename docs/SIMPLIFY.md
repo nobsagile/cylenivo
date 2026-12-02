@@ -53,11 +53,16 @@ Cut means delete, not hide. Git keeps the history.
 ### The core screen
 
 - Title "Finished since <date>". The date is always picked by hand.
-- A ticket **stands out** for one of three reasons. Each flagged ticket shows its reason:
-  - cycle time far above the usual (e.g. above the team's P85)
-  - rework: the ticket moved backwards at least once
-  - long in one status: far above the usual time for that status
-- Flagged tickets first, then "Nothing unusual" collapsed.
+- A ticket **stands out** for one of three reasons. Each flagged ticket shows its reason.
+  Rules decided in W1 (2026-12-02):
+  - cycle time above the team's P85
+  - rework: at least one move backwards inside Doing, or reopened (Done → Doing).
+    Every single move back counts. A move back into To Do is not rework.
+  - long in one status: more than 2× that status's P85 and more than 3 days
+- "Usual" (P85s) = tickets finished in the 26 weeks before the window. Needs at
+  least 10 tickets, otherwise the cycle time rule stays off.
+- Flagged tickets first, sorted by number of reasons, then cycle time. No cap.
+  Then "Nothing unusual" collapsed.
 - Ticket detail as a drawer: status lane, time per status vs. usual, the path.
 
 ### Default config: four buckets
@@ -109,20 +114,34 @@ Reviewed on 2026-12-01: keep Tauri + bun sidecar + Hono, cut hard.
 
 In this order. A package is done when its boxes are ticked and it is committed.
 
-### W1 · Check the core against real data ← next
+### W1 · Check the core against real data ✓ (2026-12-02)
 
 The mockup flags one ticket in five (41 of 186 in the large sample). Too many
 for a refinement. Before more design or code:
 
-- [ ] Run the three "stands out" rules on our own datasets (read-only, e.g. via
-      the MCP tools or a script against the local DB). How many tickets per
-      refinement window get flagged, and are they the right ones?
-- [ ] Decide the rules: thresholds, ranking, maybe a cap ("top 5").
-- [ ] Data check: for every element in the mockup, do we have the data?
-      Known gaps: obsolete needs the resolution (not imported), "usual time per
-      status" needs a per-status median, weekly bars need throughput per project.
+- [x] Run the three "stands out" rules on our own datasets. Script:
+      `server/scripts/w1-standout.ts` (read-only, run on a copy of the app DB).
+- [x] Decide the rules. Result under "The core screen".
+- [x] Data check. Result below.
 
-### W2 · Finish the mockup
+Findings (4 of our projects, weekly windows, last 12 weeks, 112 tickets finished):
+
+- The old config (start/end status) missed about half of all finished tickets:
+  many skip the start or end status. The four buckets fix this, so W5 is a
+  must, not a nice-to-have.
+- Flagged with the decided rules: 33 %, that is 0–4 tickets per project per
+  week. A cap would never bite. Stricter rules (P90, 2 moves back) gave 23 %,
+  but drop single moves back, which we want to see.
+- The usual time per status as a *median* does not work: most tickets pass
+  through statuses like "ready for X" in minutes, the median is ~0.1 days and
+  "3× usual" is always true. Hence P85 per status.
+- The status rule rarely flags a ticket on its own. Its value is the reason
+  text: it tells where the time went.
+- Data: per-status P85 and weekly throughput come from transitions, no new
+  import needed. Buckets need Jira status categories and the resolution (W5).
+  The script guessed buckets from status names.
+
+### W2 · Finish the mockup ← next
 
 - [ ] Update the core screen with the rules from W1.
 - [ ] First start: connect Jira, static example images instead of demo data.
@@ -178,7 +197,7 @@ for a refinement. Before more design or code:
 
 ## Open decisions
 
-- "Stands out" rules: thresholds, ranking, cap. In W1.
+- ~~"Stands out" rules~~: decided in W1, see "The core screen".
 - App icon: draft 2 or another. In W2.
 
 ## Issues
