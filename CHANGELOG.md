@@ -14,6 +14,8 @@ How to write an entry:
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-09
+
 ### Fixed
 - Tickets you excluded stay excluded when you refresh a dataset. Before, a refresh put them back into every chart and number.
 
