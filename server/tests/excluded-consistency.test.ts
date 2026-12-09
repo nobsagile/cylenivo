@@ -20,6 +20,7 @@ import { app } from '../src/app.js'
 import { migrate, db } from '../src/db/index.js'
 import { projectConfigs, importSessions, tickets, ticketTransitions, llmInsights } from '../src/db/schema.js'
 import { loadImportContext } from '../src/lib/context.js'
+import { eq } from 'drizzle-orm'
 
 const FIXTURE = JSON.parse(
   readFileSync(path.join(import.meta.dirname, 'fixtures/metrics-fixture.json'), 'utf-8')
@@ -279,5 +280,45 @@ describe('last N tickets (#144)', () => {
     // first_last completions: TICK-2 Jan22, TICK-3 Jan15 (excluded), TICK-1 Jan10
     const data = await get<ScatterResponse>(`/api/v1/metrics/${importId}/cycle-times?last=2`)
     expect(data.tickets.map(t => t.external_id).sort()).toEqual(['TICK-1', 'TICK-2'])
+  })
+})
+
+describe('refresh keeps manual exclusions (#181)', () => {
+  // Refresh deletes all ticket rows and inserts the new export. The exclusion
+  // flag lived on the old rows only, so every refresh silently put excluded
+  // tickets back into all metrics. Exclusions must follow the external_id.
+  async function refresh(importId: string, file: unknown) {
+    const form = new FormData()
+    form.append('file', new Blob([JSON.stringify(file)], { type: 'application/json' }), 'refresh.json')
+    const res = await app.request(`/api/v1/imports/${importId}/data`, { method: 'PUT', body: form })
+    expect(res.status).toBe(200)
+  }
+
+  it('keeps flag and reason for tickets that are still in the export', async () => {
+    const importId = await setup()
+    await exclude(importId, 'TICK-3')
+
+    await refresh(importId, FIXTURE)
+
+    const rows = await db.select().from(tickets).where(eq(tickets.import_id, importId))
+    const tick3 = rows.find(r => r.external_id === 'TICK-3')!
+    expect(tick3.excluded).toBe(1)
+    expect(tick3.exclusion_reason).toBe('outlier')
+    expect(rows.filter(r => r.excluded === 1)).toHaveLength(1)
+
+    const ctx = await loadImportContext(importId)
+    expect(ctx!.tickets.map(t => t.external_id)).not.toContain('TICK-3')
+  })
+
+  it('drops the exclusion when the ticket is no longer in the export', async () => {
+    const importId = await setup()
+    await exclude(importId, 'TICK-3')
+
+    const without = { ...FIXTURE, tickets: FIXTURE.tickets.filter((t: { external_id: string }) => t.external_id !== 'TICK-3') }
+    await refresh(importId, without)
+    await refresh(importId, FIXTURE)
+
+    const rows = await db.select().from(tickets).where(eq(tickets.import_id, importId))
+    expect(rows.find(r => r.external_id === 'TICK-3')!.excluded).toBe(0)
   })
 })

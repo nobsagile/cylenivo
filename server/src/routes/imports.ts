@@ -322,7 +322,21 @@ imports.put('/:id/data', async (c) => {
   // new data only partly inserted, with no way to tell.
   db.transaction((tx) => {
     // Delete old ticket data atomically — prevents double-insert if two requests race
-    const existingIds = tx.select({ id: tickets.id }).from(tickets).where(eq(tickets.import_id, id)).all().map(t => t.id)
+    const existing = tx.select({ id: tickets.id, external_id: tickets.external_id, excluded: tickets.excluded, exclusion_reason: tickets.exclusion_reason })
+      .from(tickets).where(eq(tickets.import_id, id)).all()
+    const existingIds = existing.map(t => t.id)
+
+    // Manual exclusions live on the ticket rows we are about to delete. Carry
+    // them over by external_id, or every refresh silently puts excluded tickets
+    // back into all metrics (#181). A ticket missing from the new export loses
+    // its exclusion with its row.
+    const exclusions = new Map(existing.filter(t => t.excluded === 1).map(t => [t.external_id, t.exclusion_reason]))
+    for (const row of newTicketRows) {
+      if (exclusions.has(row.external_id)) {
+        row.excluded = 1
+        row.exclusion_reason = exclusions.get(row.external_id) ?? null
+      }
+    }
     for (let i = 0; i < existingIds.length; i += CHUNK) {
       const slice = existingIds.slice(i, i + CHUNK)
       tx.delete(ticketTransitions).where(inArray(ticketTransitions.ticket_id, slice)).run()
