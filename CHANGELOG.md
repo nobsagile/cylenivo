@@ -14,6 +14,11 @@ How to write an entry:
 
 ## [Unreleased]
 
+## [1.13.2] - 2026-12-23
+
+### Security
+- Fixed known issues in two libraries the app ships: es-toolkit (used by the charts) and i18next (text translations).
+
 ## [1.13.1] - 2026-12-09
 
 ### Fixed
