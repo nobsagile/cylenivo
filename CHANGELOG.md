@@ -14,6 +14,11 @@ How to write an entry:
 
 ## [Unreleased]
 
+## [1.13.3] - 2026-12-30
+
+### Security
+- Fixed known issues in a library the app ships: hono (runs the local server inside the app).
+
 ## [1.13.2] - 2026-12-23
 
 ### Security
